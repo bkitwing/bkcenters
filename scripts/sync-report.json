@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-11-18T13:20:59.262Z",
+  "timestamp": "2026-11-24T00:10:37.581Z",
   "mode": "india",
   "dryRun": false,
   "strapi": "https://webapp.brahmakumaris.com/api",
   "summary": {
-    "created": 5,
-    "updated": 4,
+    "created": 6,
+    "updated": 8,
     "deleted": 0,
     "orphans": 0
   },
@@ -16,83 +16,209 @@
   },
   "created": [
     {
-      "branch_code": "04169",
-      "name": "Sheorinarayan",
-      "district": "Janjgir-champa",
+      "branch_code": "05976",
+      "name": "Ghaziabad Avantika Colony",
+      "district": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "region": "India"
+    },
+    {
+      "branch_code": "05977",
+      "name": "Mungeli Karhi",
+      "district": "Mungeli",
       "state": "Chhattisgarh",
       "region": "India"
     },
     {
-      "branch_code": "05972",
-      "name": "Kaviti Udyanam",
-      "district": "Srikakulam",
+      "branch_code": "05978",
+      "name": "Dindori (lormi)",
+      "district": "Mungeli",
+      "state": "Chhattisgarh",
+      "region": "India"
+    },
+    {
+      "branch_code": "05979",
+      "name": "Proddatur Modampalli",
+      "district": "Kadapa",
       "state": "Andhra Pradesh",
       "region": "India"
     },
     {
-      "branch_code": "05973",
-      "name": "Delhi Rana Pratap Bagh",
-      "district": "North Delhi",
-      "state": "Delhi",
+      "branch_code": "05980",
+      "name": "Jaipur Patrakar Colony",
+      "district": "Jaipur",
+      "state": "Rajasthan",
       "region": "India"
     },
     {
-      "branch_code": "05974",
-      "name": "Julwaniya",
-      "district": "Barwani",
-      "state": "Madhya Pradesh",
-      "region": "India"
-    },
-    {
-      "branch_code": "05975",
-      "name": "Harsola",
-      "district": "Indore",
-      "state": "Madhya Pradesh",
+      "branch_code": "05981",
+      "name": "Radaur S U Singh Colony",
+      "district": "Yamuna Nagar",
+      "state": "Haryana",
       "region": "India"
     }
   ],
   "updated": [
     {
-      "branch_code": "00384",
-      "name": "Badvel",
+      "branch_code": "01297",
+      "name": "Gooty (anantapur)",
       "changes": [
         {
-          "field": "email",
-          "from": null,
-          "to": "badvel@bkivv.org"
+          "field": "address_line1",
+          "from": "D No: 7/87, Old Society Bank Building",
+          "to": "D No: 141, Street No: 430"
+        },
+        {
+          "field": "address_line2",
+          "from": "Church Road, Gooty Fort Road",
+          "to": "Asha Nagar, Near Sabiha Iron Traders"
+        },
+        {
+          "field": "latitude",
+          "from": 15.1177691,
+          "to": 15.110542
+        },
+        {
+          "field": "longitude",
+          "from": 77.6393196,
+          "to": 77.637359
         }
       ]
     },
     {
-      "branch_code": "00543",
-      "name": "Ramanagara",
+      "branch_code": "01609",
+      "name": "Nagapattinam",
       "changes": [
         {
+          "field": "address_line1",
+          "from": "H.No. 26/2",
+          "to": "H.No. 19"
+        },
+        {
+          "field": "address_line2",
+          "from": "1st Floor",
+          "to": "Kaliyapillai Sandhu"
+        },
+        {
+          "field": "address_line3",
+          "from": "V.O.C. Street",
+          "to": "Ayyanar Sannathi"
+        },
+        {
           "field": "mobile",
-          "from": "7353747963, 8073883814",
-          "to": "9535141355"
+          "from": "",
+          "to": "9080858381, 9487651297"
+        },
+        {
+          "field": "latitude",
+          "from": 10.7681399,
+          "to": 10.767886
+        },
+        {
+          "field": "longitude",
+          "from": 79.8402669,
+          "to": 79.842723
         }
       ]
     },
     {
-      "branch_code": "01277",
-      "name": "Bengaluru Vidyaranyapura",
+      "branch_code": "02595",
+      "name": "Mysuru Ramakrishna Nagar",
       "changes": [
         {
           "field": "mobile",
-          "from": "9341242253, 9945480489",
-          "to": "7353747963"
+          "from": "9900358413, 9035499682",
+          "to": "9740368930"
         }
       ]
     },
     {
-      "branch_code": "01928",
-      "name": "Hari Puram",
+      "branch_code": "02817",
+      "name": "Madurai Tirupparankundram",
+      "changes": [
+        {
+          "field": "address_line1",
+          "from": "24, 3rd Cross Street, Mini Colony",
+          "to": "H.No: 237"
+        },
+        {
+          "field": "address_line2",
+          "from": "Near Indira Gandhi School, Thirunagar",
+          "to": "Big Car Street"
+        },
+        {
+          "field": "mobile",
+          "from": "9488540315",
+          "to": "9488540315, 9489447303"
+        },
+        {
+          "field": "latitude",
+          "from": 9.883347,
+          "to": 9.879805
+        },
+        {
+          "field": "longitude",
+          "from": 78.054597,
+          "to": 78.066991
+        }
+      ]
+    },
+    {
+      "branch_code": "03377",
+      "name": "Bengaluru Vasanth Nagar",
+      "changes": [
+        {
+          "field": "address_line1",
+          "from": "H.No: 21",
+          "to": "H.No: 40"
+        },
+        {
+          "field": "address_line2",
+          "from": "5th Cross Road, 11th Main",
+          "to": "5th Cross Road"
+        },
+        {
+          "field": "latitude",
+          "from": 12.99226,
+          "to": 12.991951
+        },
+        {
+          "field": "longitude",
+          "from": 77.59118,
+          "to": 77.591089
+        }
+      ]
+    },
+    {
+      "branch_code": "04958",
+      "name": "Doddaballapura Tyagaraj Nagar",
       "changes": [
         {
           "field": "mobile",
-          "from": "9985659712",
-          "to": "9985659712, 8897657859"
+          "from": "8095011290, 9008853473",
+          "to": "9008853473, 8073724849"
+        }
+      ]
+    },
+    {
+      "branch_code": "04997",
+      "name": "Rajanukunte",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "9008853473, 8073724849",
+          "to": "9008444070, 8073730634"
+        }
+      ]
+    },
+    {
+      "branch_code": "05518",
+      "name": "Bengaluru Shivashakti Nagar",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "9008444070, 8073725716",
+          "to": "8095011290"
         }
       ]
     }
