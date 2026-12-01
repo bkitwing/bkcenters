@@ -384,6 +384,13 @@ export const NAVIGATION: NavSection[] = [
         group: "Projects",
       },
       {
+        id: "digital-wellness",
+        label: "Digital Wellness",
+        href: "/initiatives/digital-wellness",
+        icon: Smartphone,
+        group: "Projects",
+      },
+      {
         id: "globalsummit",
         label: "Global Summit",
         href: "/initiatives/globalsummit",
