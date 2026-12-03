@@ -43,3 +43,7 @@ echo "Application is running on port 5400"
 echo ""
 echo "To update data without rebuilding, run: npm run strapi-sync"
 echo "Sitemap is dynamic: https://www.brahmakumaris.com/centers/sitemap.xml"
+
+# Offer to clear Cloudflare's copy of /centers (asks y/N, 30 s; does nothing on a
+# machine without the purge token — see scripts/bk-cf-purge.sh in the bkone repo).
+if command -v bk-cf-purge >/dev/null; then bk-cf-purge /centers:5400; fi
