@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
+import { SHIV_BABA_LOGO_PNG } from '@/lib/og-shiv-logo';
 
 export const runtime = 'edge';
 
@@ -81,36 +82,6 @@ async function loadFont(weight: number, text: string): Promise<ArrayBuffer | nul
   }
 }
 
-/** Radiating lines like the Brahma Kumaris logo, drawn faintly on the right */
-function Sunburst() {
-  const size = 720;
-  const c = size / 2;
-  const rays = Array.from({ length: 48 }, (_, i) => {
-    const angle = (i / 48) * Math.PI * 2;
-    const inner = 96;
-    const outer = i % 2 === 0 ? 340 : 270;
-    return (
-      <line
-        key={i}
-        x1={c + inner * Math.cos(angle)}
-        y1={c + inner * Math.sin(angle)}
-        x2={c + outer * Math.cos(angle)}
-        y2={c + outer * Math.sin(angle)}
-        stroke={GOLD}
-        strokeWidth={i % 2 === 0 ? 5 : 3}
-        strokeLinecap="round"
-        strokeOpacity={i % 2 === 0 ? 0.2 : 0.12}
-      />
-    );
-  });
-  return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ position: 'absolute', left: 760, top: -45 }}>
-      <circle cx={c} cy={c} r={70} fill={GOLD} fillOpacity={0.12} />
-      <circle cx={c} cy={c} r={70} fill="none" stroke={GOLD} strokeOpacity={0.3} strokeWidth={3} />
-      {rays}
-    </svg>
-  );
-}
 
 export async function GET(req: NextRequest) {
   try {
@@ -166,7 +137,7 @@ export async function GET(req: NextRequest) {
             backgroundImage: 'linear-gradient(135deg, #FFFCF7 0%, #FBF3E4 55%, #F3E3C6 100%)',
           }}
         >
-          {/* Warm glow behind the sunburst */}
+          {/* Warm glow behind the logo */}
           <div
             style={{
               position: 'absolute',
@@ -175,7 +146,15 @@ export async function GET(req: NextRequest) {
               backgroundImage: 'radial-gradient(circle at 1120px 315px, rgba(232, 190, 100, 0.38) 0%, rgba(232, 190, 100, 0) 42%)',
             }}
           />
-          <Sunburst />
+          {/* Shiv Baba logo, faint, on the right — as in the Murli app's share images */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={SHIV_BABA_LOGO_PNG}
+            width={480}
+            height={480}
+            alt=""
+            style={{ position: 'absolute', right: -90, top: 70, opacity: 0.12 }}
+          />
 
           <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%', padding: '52px 64px 48px' }}>
             {/* Brand (text, no logo image) */}
