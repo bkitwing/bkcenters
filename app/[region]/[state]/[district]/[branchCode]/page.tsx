@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import CanonicalRedirect from '@/components/CanonicalRedirect';
-import dynamic from 'next/dynamic';
+import CenterMapLazy from '@/components/CenterMapLazy';
 // Use server-side data functions that read directly from JSON file (ISR-compatible)
 import { getCenterByCode, getCentersByDistrict, getRegionForState, getNewsByEmail, getEventsByEmail, getCentersNearCenter } from '@/lib/serverCenterData';
 import NearbyResultCard from '@/components/NearbyResultCard';
@@ -34,10 +34,8 @@ import { exclusiveCampusContactByBranch } from '@/lib/campuses/registry';
 
 const EXCLUSIVE_CAMPUS_CONTACT = exclusiveCampusContactByBranch();
 
-const CenterMap = dynamic(() => import('@/components/CenterMap'), {
-  ssr: false,
-  loading: () => <div className="h-full w-full bg-neutral-100 rounded-lg animate-pulse" />,
-});
+// Browser-only map (ssr: false lives in this Client Component since Next.js 15)
+const CenterMap = CenterMapLazy;
 
 // Fallback revalidation: 1 day. Sync script triggers on-demand revalidation via /api/revalidate.
 export const revalidate = 86400;
