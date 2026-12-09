@@ -1,7 +1,16 @@
 #!/bin/bash
 
+# The new build goes into a spare folder (.next-a or .next-b) while the live
+# app keeps serving the current one; only when the build has succeeded does
+# .next-current point at the new folder and the app restart. A failed build
+# changes nothing on the live site, and the previous build stays on disk:
+#   rollback:  echo <previous folder> > .next-current && pm2 restart bkcenters
+# (next.config.js reads .next-current; Next.js 16 builds must be served from
+# the folder they were built in, so folders are never renamed.)
+
 # Exit on error
 set -e
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
 echo "===== Starting production deployment ====="
 
@@ -11,6 +20,7 @@ echo "===== Starting production deployment ====="
 
 # Step 2: Install dependencies
 echo "Installing dependencies..."
+# (npm install, not npm ci: ci deletes node_modules while the app is running.)
 npm i
 
 # Step 3: Sitemap is generated dynamically (app/sitemap.ts → /centers/sitemap.xml)
@@ -22,8 +32,15 @@ fi
 
 # Step 4: Build the application
 # Next.js loads .env (base config) + .env.production (overrides STRAPI_BASE_URL, NEXT_APP_URL)
-echo "Building the application..."
-npm run build
+current=$(cat .next-current 2>/dev/null || echo .next)
+if [ "$current" = ".next-a" ]; then target=.next-b; else target=.next-a; fi
+echo "Building the application into $target (live keeps $current)..."
+rm -rf "$target"
+if ! NEXT_DIST_DIR="$target" npm run build; then
+    echo "Build failed — the live site keeps running $current. Nothing was switched."
+    exit 1
+fi
+echo "$target" > .next-current
 
 # Step 5: Restart PM2 (zero-downtime swap)
 if pm2 list | grep -q "bkcenters"; then
@@ -39,7 +56,8 @@ echo "Saving PM2 configuration..."
 pm2 save
 
 echo "===== Deployment completed successfully ====="
-echo "Application is running on port 5400"
+echo "Application is running on port 5400 (build folder $target)"
+echo "Rollback: echo $current > .next-current && pm2 restart bkcenters"
 echo ""
 echo "To update data without rebuilding, run: npm run strapi-sync"
 echo "Sitemap is dynamic: https://www.brahmakumaris.com/centers/sitemap.xml"

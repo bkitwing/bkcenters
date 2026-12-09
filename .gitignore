@@ -8,6 +8,10 @@
 
 # next.js
 /.next/
+# build-aside deploy (build.sh)
+/.next-a/
+/.next-b/
+/.next-current
 /out/
 
 # production

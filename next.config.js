@@ -1,7 +1,28 @@
+const fs = require("fs");
+const path = require("path");
+
 const isProd = process.env.NODE_ENV === "production";
+
+/**
+ * Build folder for the build-aside deploy (build.sh): the build runs with
+ * NEXT_DIST_DIR=.next-a or .next-b, and `next start` in production serves the
+ * folder named in .next-current. Without that file (local dev, a fresh
+ * checkout) Next.js uses the default `.next`.
+ */
+function buildFolder() {
+  if (process.env.NEXT_DIST_DIR) return process.env.NEXT_DIST_DIR;
+  if (!isProd) return undefined;
+  try {
+    const name = fs.readFileSync(path.join(__dirname, ".next-current"), "utf8").trim();
+    if (/^\.next(-[a-z0-9]+)?$/.test(name)) return name;
+  } catch {}
+  return undefined;
+}
+const distDir = buildFolder();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(distDir ? { distDir } : {}),
   reactStrictMode: true,
   images: {
     remotePatterns: [
