@@ -110,7 +110,7 @@ export default function DistrictPageClient({
 
   const handleSortByName = () => {
     setSortMode('name');
-    CenterLocatorAnalytics.useFilter('sort', 'alpha');
+    CenterLocatorAnalytics.trackFilter('sort', 'alpha');
   };
 
   // Nearest first: ask for the user's location once, then sort by distance
@@ -118,7 +118,7 @@ export default function DistrictPageClient({
     setLocationError(null);
     if (userLocation) {
       setSortMode('distance');
-      CenterLocatorAnalytics.useFilter('sort', 'distance');
+      CenterLocatorAnalytics.trackFilter('sort', 'distance');
       return;
     }
     if (!navigator.geolocation) {
@@ -132,7 +132,7 @@ export default function DistrictPageClient({
         setSortMode('distance');
         setLocating(false);
         CenterLocatorAnalytics.locationPermission(true);
-        CenterLocatorAnalytics.useFilter('sort', 'distance');
+        CenterLocatorAnalytics.trackFilter('sort', 'distance');
       },
       (error) => {
         setLocating(false);

@@ -23,7 +23,7 @@ const CenterMap = dynamic(() => import('@/components/CenterMap'), {
 // Declare the google namespace globally
 declare global {
   interface Window {
-    google: any;
+    google: typeof google;
   }
 }
 
@@ -298,7 +298,7 @@ export default function HomePageClient({
     setSearchError(null);
     new window.google.maps.Geocoder().geocode(
       { address: textQuery, region: 'in' },
-      (geoResults: any[] | null, geoStatus: string) => {
+      (geoResults: google.maps.GeocoderResult[] | null, geoStatus: string) => {
         if (geoStatus === 'OK' && geoResults?.[0]?.geometry?.location) {
           const loc = geoResults[0].geometry.location;
           CenterLocatorAnalytics.searchCenters(textQuery, 0, 'text');
@@ -386,7 +386,7 @@ export default function HomePageClient({
 
   const handleRadiusChange = (value: number) => {
     if (value === radius) return;
-    CenterLocatorAnalytics.useFilter('distance', `${value}km`);
+    CenterLocatorAnalytics.trackFilter('distance', `${value}km`);
     updateUrl({ r: value === DEFAULT_RADIUS ? null : String(value) }, 'replace');
   };
 
@@ -849,7 +849,7 @@ export default function HomePageClient({
               </h2>
               <div className="flex bg-neutral-100 dark:bg-neutral-800 rounded-xl p-1 border border-neutral-200 dark:border-neutral-700">
                 <button
-                  onClick={() => { setSortBy("centers"); CenterLocatorAnalytics.useFilter('sort', 'centers'); }}
+                  onClick={() => { setSortBy("centers"); CenterLocatorAnalytics.trackFilter('sort', 'centers'); }}
                   className={`px-4 py-1.5 text-xs font-medium rounded-lg transition-all ${
                     sortBy === "centers"
                       ? "bg-white dark:bg-neutral-700 text-spirit-purple-700 dark:text-spirit-purple-300 shadow-sm"
@@ -859,7 +859,7 @@ export default function HomePageClient({
                   By Count
                 </button>
                 <button
-                  onClick={() => { setSortBy("alpha"); CenterLocatorAnalytics.useFilter('sort', 'alpha'); }}
+                  onClick={() => { setSortBy("alpha"); CenterLocatorAnalytics.trackFilter('sort', 'alpha'); }}
                   className={`px-4 py-1.5 text-xs font-medium rounded-lg transition-all ${
                     sortBy === "alpha"
                       ? "bg-white dark:bg-neutral-700 text-spirit-purple-700 dark:text-spirit-purple-300 shadow-sm"

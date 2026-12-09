@@ -47,7 +47,7 @@ export default function FAQSection({
   // Format address like the main page
   const formatAddress = () => {
     const { line1, line2, line3, city, pincode } = center.address || {};
-    let parts = [];
+    const parts = [];
     
     if (line1) parts.push(line1);
     if (line2) parts.push(line2);
@@ -154,7 +154,7 @@ export default function FAQSection({
       question: "Can anyone visit a Brahma Kumaris center and try Rajyoga meditation?",
       answer: (
         <span>
-          Yes. Every soul is welcome. Whether young or old, student, professional, or homemaker — the doors are open for all. You can sit in silence, experience God's love, and <a href="https://www.brahmakumaris.com/meditation" target="_blank" rel="noopener noreferrer" className="text-spirit-purple-600 hover:text-spirit-purple-800 underline font-medium">learn meditation</a> in a pure and peaceful atmosphere.
+          Yes. Every soul is welcome. Whether young or old, student, professional, or homemaker — the doors are open for all. You can sit in silence, experience God&apos;s love, and <a href="https://www.brahmakumaris.com/meditation" target="_blank" rel="noopener noreferrer" className="text-spirit-purple-600 hover:text-spirit-purple-800 underline font-medium">learn meditation</a> in a pure and peaceful atmosphere.
         </span>
       )
     },

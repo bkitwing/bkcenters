@@ -37,6 +37,7 @@ export interface Center {
   is_district_summary?: boolean;
   is_highlighted?: boolean;  // For highlighting a specific center on the map
   is_state_summary?: boolean; // For state-level summary markers on the main map
+  is_nearby?: boolean; // For nearby centers on a center page map
   distance?: number; // For distance calculations
 }
 
@@ -75,9 +76,6 @@ export interface EventPost {
 }
 
 export interface CentersData {
-  map(arg0: (center: any) => Center): unknown;
-  length: any;
-  filter(arg0: (center: any) => boolean): CentersData;
   total: number;
   zone: string;
   subzone: string;

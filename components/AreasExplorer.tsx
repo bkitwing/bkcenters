@@ -103,7 +103,7 @@ export default function AreasExplorer({
     setLocationError(null);
     if (mode !== 'distance' || userLocation) {
       setSortMode(mode);
-      CenterLocatorAnalytics.useFilter('sort', mode === 'name' ? 'alpha' : mode === 'distance' ? 'distance' : 'centers');
+      CenterLocatorAnalytics.trackFilter('sort', mode === 'name' ? 'alpha' : mode === 'distance' ? 'distance' : 'centers');
       return;
     }
     // Nearest: ask for the user's location once
@@ -118,7 +118,7 @@ export default function AreasExplorer({
         setSortMode('distance');
         setLocating(false);
         CenterLocatorAnalytics.locationPermission(true);
-        CenterLocatorAnalytics.useFilter('sort', 'distance');
+        CenterLocatorAnalytics.trackFilter('sort', 'distance');
       },
       (error) => {
         setLocating(false);

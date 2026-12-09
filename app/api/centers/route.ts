@@ -61,7 +61,7 @@ export async function GET(request: Request) {
 }
 
 // Helper to create a response with appropriate headers
-function createResponse(data: any) {
+function createResponse(data: unknown) {
   return new NextResponse(JSON.stringify(data), {
     status: 200,
     headers: {

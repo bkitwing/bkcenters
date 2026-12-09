@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 
 // Create global state to track loading status across components
 let globalIsLoaded = false;
-let globalLoadAttempted = false;
+const globalLoadAttempted = false;
 let globalLoadError: Error | undefined;
 let globalLoadPromise: Promise<void> | null = null;
 

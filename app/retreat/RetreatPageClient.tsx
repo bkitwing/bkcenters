@@ -247,7 +247,7 @@ function formatAddress(center: Center) {
   if (!center.address) return 'Address not available';
   
   const { line1, line2, line3, city, pincode } = center.address;
-  let addressParts = [];
+  const addressParts = [];
   
   if (line1) addressParts.push(line1);
   if (line2) addressParts.push(line2);

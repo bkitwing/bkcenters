@@ -56,7 +56,7 @@ export default function PrivacyPolicy() {
             1. Introduction
           </h2>
           <p className="text-neutral-700 mb-4">
-            The Brahma Kumaris Meditation Center Locator ("we," "us," or "our") is committed to protecting your privacy. 
+            The Brahma Kumaris Meditation Center Locator (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) is committed to protecting your privacy. 
             This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website application.
           </p>
           <p className="text-neutral-700">
@@ -155,7 +155,7 @@ export default function PrivacyPolicy() {
           </h2>
           <p className="text-neutral-700">
             Our application uses Google Maps API to display maps and location information. By using our application, 
-            you agree to be bound by Google's Terms of Service and Privacy Policy.
+            you agree to be bound by Google&apos;s Terms of Service and Privacy Policy.
           </p>
         </section>
 

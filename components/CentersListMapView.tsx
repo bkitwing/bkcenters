@@ -110,7 +110,7 @@ export default function CentersListMapView({
   const handleCenterSelect = (center: Center) => {
     setSelectedCenter(center as NearbyCenter);
     if (pinMode === 'district') {
-      CenterLocatorAnalytics.useFilter('district', center.district);
+      CenterLocatorAnalytics.trackFilter('district', center.district);
     } else {
       CenterLocatorAnalytics.viewCenter(center);
     }

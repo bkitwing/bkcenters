@@ -33,31 +33,31 @@ class Logger {
     this.level = level;
   }
   
-  error(...args: any[]) {
+  error(...args: unknown[]) {
     if (this.level >= LogLevel.ERROR) {
       console.error(...args);
     }
   }
   
-  warn(...args: any[]) {
+  warn(...args: unknown[]) {
     if (this.level >= LogLevel.WARN) {
       console.warn(...args);
     }
   }
   
-  info(...args: any[]) {
+  info(...args: unknown[]) {
     if (this.level >= LogLevel.INFO) {
       console.log(...args);
     }
   }
   
-  debug(...args: any[]) {
+  debug(...args: unknown[]) {
     if (this.level >= LogLevel.DEBUG) {
       console.log('[DEBUG]', ...args);
     }
   }
   
-  trace(...args: any[]) {
+  trace(...args: unknown[]) {
     if (this.level >= LogLevel.TRACE) {
       console.log('[TRACE]', ...args);
     }

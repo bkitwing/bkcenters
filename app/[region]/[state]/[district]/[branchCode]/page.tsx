@@ -241,7 +241,7 @@ export default async function CenterPage(props: CenterPageProps) {
     
     const formatAddress = () => {
       const { line1, line2, line3, city, pincode } = center.address || {};
-      let parts = [];
+      const parts = [];
       
       if (line1) parts.push(line1);
       if (line2) parts.push(line2);
@@ -799,7 +799,7 @@ function EmptyCenterView({ region, state, district, branchCode }: { region: stri
         </svg>
         <h1 className="text-2xl font-bold mb-4 text-neutral-700">Center Not Found</h1>
         <p className="text-neutral-600 mb-6">
-          We couldn't find the meditation center you're looking for. It may have been moved or removed.
+          We couldn&apos;t find the meditation center you&apos;re looking for. It may have been moved or removed.
         </p>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

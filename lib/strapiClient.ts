@@ -110,6 +110,12 @@ interface StrapiCenterEntry {
   attributes: StrapiCenterAttributes;
 }
 
+/** A center fetched with only some fields (POPULATE_STATS, POPULATE_MAP) */
+interface StrapiPartialCenterEntry {
+  id: number;
+  attributes: Partial<StrapiCenterAttributes>;
+}
+
 // --- Transform ---
 
 function transformStrapiCenter(entry: StrapiCenterEntry): Center {
@@ -434,13 +440,13 @@ export async function fetchRegionStats(
   const filter = `centers?filters[district_center][state_center][region_center][name][$eq]=${encodeURIComponent(region)}&${POPULATE_STATS}`;
   const cacheOptions = { revalidate: 86400, tags: [`region-stats-${region}`] };
   const pagePath = (page: number) => `${filter}&pagination[page]=${page}&pagination[pageSize]=2000`;
-  const first = await strapiGet<any[]>(pagePath(1), cacheOptions);
+  const first = await strapiGet<StrapiPartialCenterEntry[]>(pagePath(1), cacheOptions);
   const rest = await Promise.all(
     Array.from({ length: Math.max(0, first.meta.pagination.pageCount - 1) }, (_, i) =>
-      strapiGet<any[]>(pagePath(i + 2), cacheOptions)
+      strapiGet<StrapiPartialCenterEntry[]>(pagePath(i + 2), cacheOptions)
     )
   );
-  const all: any[] = [first, ...rest].flatMap((res) => res.data || []);
+  const all: StrapiPartialCenterEntry[] = [first, ...rest].flatMap((res) => res.data || []);
 
   // Group by state → count centers and unique districts
   const stateMap = new Map<string, { centerCount: number; districts: Set<string> }>();
@@ -475,11 +481,11 @@ export async function fetchRegionStats(
 export async function fetchStateCentersLightweight(
   state: string
 ): Promise<{ name: string; slug: string; district: string; coords: [string, string] }[]> {
-  let all: any[] = [];
+  let all: StrapiPartialCenterEntry[] = [];
   let page = 1;
   const filter = `centers?filters[district_center][state_center][name][$eq]=${encodeURIComponent(state)}&${POPULATE_MAP}`;
   while (true) {
-    const res = await strapiGet<any[]>(
+    const res = await strapiGet<StrapiPartialCenterEntry[]>(
       `${filter}&pagination[page]=${page}&pagination[pageSize]=2000`,
       { revalidate: 86400, tags: [`state-centers-light-${state}`] }
     );
@@ -518,7 +524,11 @@ export async function fetchRegionForState(stateSlug: string): Promise<string | n
 
 interface StrapiNameEntry {
   id: number;
-  attributes: { name: string; [key: string]: any };
+  attributes: {
+    name: string;
+    // Present on state-centers queries that populate their region
+    region_center?: { data: { id: number; attributes: { name: string } } | null };
+  };
 }
 
 /**

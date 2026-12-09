@@ -81,14 +81,14 @@ export function LocalBusinessSchema({
 }: LocalBusinessSchemaProps) {
   const formatAddress = () => {
     const { line1, line2, line3, city, pincode } = center.address || {};
-    let parts = [];
+    const parts = [];
     if (line1) parts.push(line1);
     if (line2) parts.push(line2);
     if (line3) parts.push(line3);
     return parts.join(', ');
   };
 
-  const schema: Record<string, any> = {
+  const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'Place', 'SpiritualOrganization'],
     '@id': pageUrl,
@@ -445,7 +445,7 @@ export function EventSchema({ center, centerUrl }: EventSchemaProps) {
   endDate.setFullYear(endDate.getFullYear() + 1);
   const endDateStr = endDate.toISOString().split('T')[0] + 'T20:00:00+05:30';
 
-  const schema: Record<string, any> = {
+  const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: `Rajyoga Meditation Class at ${center.name}`,
@@ -535,7 +535,7 @@ export function HowToSchema({ center, centerUrl }: HowToSchemaProps) {
   const contact = center.mobile || center.contact;
   const address = formatAddress();
 
-  const steps: Array<Record<string, any>> = [
+  const steps: Array<Record<string, unknown>> = [
     {
       '@type': 'HowToStep',
       position: '1',
@@ -652,7 +652,7 @@ export function EventListSchema({ events, center, centerUrl }: EventListSchemaPr
 
     const eventStatus = 'https://schema.org/EventScheduled';
 
-    const schema: Record<string, any> = {
+    const schema: Record<string, unknown> = {
       '@type': 'Event',
       name: event.title,
       startDate: event.start_date,
@@ -733,7 +733,7 @@ export function NewsArticleListSchema({ posts, centerName, centerUrl }: NewsArti
       post.featuredImage?.url ||
       undefined;
 
-    const schema: Record<string, any> = {
+    const schema: Record<string, unknown> = {
       '@type': 'NewsArticle',
       headline: post.title,
       url: `${NEWS_BASE_URL}/${post.slug}`,

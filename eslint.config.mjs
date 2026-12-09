@@ -22,6 +22,18 @@ const eslintConfig = [
       "react-hooks/gating": "warn",
     },
   },
+  // CommonJS config files and Node scripts load modules with require()
+  {
+    files: [
+      "next.config.js",
+      "postcss.config.js",
+      "tailwind.config.js",
+      "scripts/**/*.js",
+    ],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
   {
     ignores: [
       "node_modules/**",

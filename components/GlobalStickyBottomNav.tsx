@@ -3,7 +3,7 @@
 import React, { Suspense, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-interface GlobalStickyBottomNavProps {}
+type GlobalStickyBottomNavProps = Record<string, never>;
 
 // Top-level routes in app/ that aren't /[region] pages (campus sites have their own chrome)
 const NON_REGION_TOP_LEVEL_ROUTES = ['admin', 'privacy-policy', 'retreat', 'terms-and-conditions'];

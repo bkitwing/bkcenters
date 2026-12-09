@@ -181,7 +181,6 @@ const isStaticGeneration = () => {
 
 // Fallback empty data structure for build time
 const getEmptyData = (): CentersData => {
-  //@ts-expect-error
   return {
     data: [],
     total: 0,

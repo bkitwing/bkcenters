@@ -56,7 +56,7 @@ export default function TermsAndConditions() {
             1. Introduction
           </h2>
           <p className="text-neutral-700">
-            These Terms and Conditions ("Terms") govern your use of the Brahma Kumaris Meditation Center Locator web application ("the Application"). 
+            These Terms and Conditions (&quot;Terms&quot;) govern your use of the Brahma Kumaris Meditation Center Locator web application (&quot;the Application&quot;). 
             By accessing or using the Application, you agree to be bound by these Terms. 
             If you disagree with any part of the Terms, you may not access the Application.
           </p>
@@ -67,10 +67,10 @@ export default function TermsAndConditions() {
             2. Definitions
           </h2>
           <ul className="list-disc pl-6 text-neutral-700">
-            <li className="mb-2"><strong>"Application"</strong> refers to the Brahma Kumaris Meditation Center Locator web application.</li>
-            <li className="mb-2"><strong>"User," "You," and "Your"</strong> refer to the individual accessing or using the Application.</li>
-            <li className="mb-2"><strong>"We," "Us," and "Our"</strong> refer to the Brahma Kumaris organization.</li>
-            <li className="mb-2"><strong>"Content"</strong> refers to all information, text, graphics, photos, videos, and other materials available on the Application.</li>
+            <li className="mb-2"><strong>&quot;Application&quot;</strong> refers to the Brahma Kumaris Meditation Center Locator web application.</li>
+            <li className="mb-2"><strong>&quot;User,&quot; &quot;You,&quot; and &quot;Your&quot;</strong> refer to the individual accessing or using the Application.</li>
+            <li className="mb-2"><strong>&quot;We,&quot; &quot;Us,&quot; and &quot;Our&quot;</strong> refer to the Brahma Kumaris organization.</li>
+            <li className="mb-2"><strong>&quot;Content&quot;</strong> refers to all information, text, graphics, photos, videos, and other materials available on the Application.</li>
           </ul>
         </section>
 
@@ -106,7 +106,7 @@ export default function TermsAndConditions() {
           </h2>
           <p className="text-neutral-700 mb-4">
             You agree to use the Application only for lawful purposes and in a way that does not infringe the rights of, 
-            restrict, or inhibit anyone else's use and enjoyment of the Application. Prohibited behavior includes:
+            restrict, or inhibit anyone else&apos;s use and enjoyment of the Application. Prohibited behavior includes:
           </p>
           <ul className="list-disc pl-6 text-neutral-700">
             <li className="mb-1">Using the Application in any way that breaches any applicable local, national, or international law or regulation</li>
@@ -146,7 +146,7 @@ export default function TermsAndConditions() {
               <li className="mb-1">Use the materials for any commercial purpose</li>
               <li className="mb-1">Attempt to decompile or reverse engineer any software contained on the Application</li>
               <li className="mb-1">Remove any copyright or other proprietary notations from the materials</li>
-              <li className="mb-1">Transfer the materials to another person or "mirror" the materials on any other server</li>
+              <li className="mb-1">Transfer the materials to another person or &quot;mirror&quot; the materials on any other server</li>
             </ul>
           </div>
         </section>
@@ -175,7 +175,7 @@ export default function TermsAndConditions() {
               You agree not to submit content that:
             </p>
             <ul className="list-disc pl-6 text-neutral-700">
-              <li className="mb-1">Is unlawful, harmful, threatening, abusive, harassing, defamatory, vulgar, obscene, or invasive of another's privacy</li>
+              <li className="mb-1">Is unlawful, harmful, threatening, abusive, harassing, defamatory, vulgar, obscene, or invasive of another&apos;s privacy</li>
               <li className="mb-1">Infringes any patent, trademark, trade secret, copyright, or other intellectual property rights</li>
               <li className="mb-1">Contains software viruses or any other computer code designed to interfere with the functionality of the Application</li>
               <li className="mb-1">Impersonates any person or entity or falsely states or misrepresents your affiliation with a person or entity</li>
@@ -203,7 +203,7 @@ export default function TermsAndConditions() {
               7.2. Google Maps
             </h3>
             <p className="text-neutral-700">
-              The Application uses Google Maps API. By using the Application, you agree to be bound by Google's Terms of Service.
+              The Application uses Google Maps API. By using the Application, you agree to be bound by Google&apos;s Terms of Service.
             </p>
           </div>
         </section>
@@ -214,7 +214,7 @@ export default function TermsAndConditions() {
           </h2>
           <p className="text-neutral-700">
             THE APPLICATION AND ALL INFORMATION, CONTENT, MATERIALS, AND SERVICES INCLUDED ON OR OTHERWISE MADE AVAILABLE 
-            TO YOU THROUGH THE APPLICATION ARE PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, UNLESS OTHERWISE SPECIFIED IN WRITING. 
+            TO YOU THROUGH THE APPLICATION ARE PROVIDED ON AN &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; BASIS, UNLESS OTHERWISE SPECIFIED IN WRITING. 
             WE MAKE NO REPRESENTATIONS OR WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, AS TO THE OPERATION OF THE APPLICATION OR 
             THE INFORMATION, CONTENT, MATERIALS, OR SERVICES INCLUDED ON OR OTHERWISE MADE AVAILABLE TO YOU THROUGH THE APPLICATION.
           </p>

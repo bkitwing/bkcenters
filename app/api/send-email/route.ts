@@ -750,8 +750,8 @@ export async function POST(request: Request) {
       
       console.log(`Emails sent for ${centerName} (${email})`);
       return NextResponse.json({ success: true });
-    } catch (authError: any) {
-      console.error('Email send error:', authError?.message);
+    } catch (authError) {
+      console.error('Email send error:', (authError as Error | undefined)?.message);
       return NextResponse.json(
         { error: 'Email authentication failed. Please contact the administrator.' }, 
         { status: 500 }

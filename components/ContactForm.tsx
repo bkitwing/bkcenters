@@ -147,9 +147,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
       setPhone('');
       setMessage('');
       setPreferredTime('');
-    } catch (err: any) {
+    } catch (err) {
       console.error('Email submission error:', err);
-      setError(err.message || 'An error occurred while sending your message');
+      setError((err as Error).message || 'An error occurred while sending your message');
     } finally {
       setIsSubmitting(false);
     }
@@ -159,7 +159,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
     setContactType(type);
     
     // Track contact type selection
-    CenterLocatorAnalytics.useFilter('contact_type', type);
+    CenterLocatorAnalytics.trackFilter('contact_type', type);
     
     // Set default message templates based on contact type
     if (type === 'LearnMeditation') {

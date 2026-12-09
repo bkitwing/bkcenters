@@ -195,7 +195,7 @@ export const CenterLocatorAnalytics = {
     );
   },
 
-  useFilter: (
+  trackFilter: (
     filterType:
       | "region"
       | "state"

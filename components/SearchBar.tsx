@@ -62,11 +62,30 @@ function Highlight({ text, query }: { text: string; query: string }) {
   );
 }
 
+// Web Speech API recognizer (not in TypeScript's DOM lib): the parts used here
+interface SpeechRecognitionResultEvent extends Event {
+  resultIndex: number;
+  results: SpeechRecognitionResultList;
+}
+
+interface SpeechRecognitionInstance {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((event: SpeechRecognitionResultEvent) => void) | null;
+  onerror: ((event: Event) => void) | null;
+  onend: (() => void) | null;
+  start(): void;
+  stop(): void;
+}
+
+type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;
+
 declare global {
   interface Window {
-    google: any;
-    SpeechRecognition: any;
-    webkitSpeechRecognition: any;
+    google: typeof google;
+    SpeechRecognition?: SpeechRecognitionConstructor;
+    webkitSpeechRecognition?: SpeechRecognitionConstructor;
   }
 }
 
@@ -117,14 +136,14 @@ const SearchBar: React.FC<SearchBarProps> = ({
   const [suggestionsQuery, setSuggestionsQuery] = useState('');
   const [recentSearches, setRecentSearches] = useState<RecentSearch[]>([]);
   const [dropdownRect, setDropdownRect] = useState<{ top: number; left: number; width: number } | null>(null);
-  const autocompleteServiceRef = useRef<any>(null);
-  const placesServiceRef = useRef<any>(null);
+  const autocompleteServiceRef = useRef<google.maps.places.AutocompleteService | null>(null);
+  const placesServiceRef = useRef<google.maps.places.PlacesService | null>(null);
   // One Places "session" per search (predictions + details), billed as a single request
-  const sessionTokenRef = useRef<any>(null);
+  const sessionTokenRef = useRef<google.maps.places.AutocompleteSessionToken | null>(null);
   
   // Voice recognition states
   const [isListening, setIsListening] = useState(false);
-  const [speechRecognition, setSpeechRecognition] = useState<any>(null);
+  const [speechRecognition, setSpeechRecognition] = useState<SpeechRecognitionInstance | null>(null);
   const [voiceSupported, setVoiceSupported] = useState(false);
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const [interimTranscript, setInterimTranscript] = useState<string>('');
@@ -142,7 +161,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
           recognition.lang = 'en-IN'; // Set to Indian English by default
           
           // Setup recognition event handlers
-          recognition.onresult = (event: any) => {
+          recognition.onresult = (event: SpeechRecognitionResultEvent) => {
             let interimTranscript = '';
             let finalTranscript = '';
             
@@ -176,7 +195,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
             }
           };
           
-          recognition.onerror = (event: any) => {
+          recognition.onerror = (event: Event) => {
             console.error('Speech recognition error', event);
             setVoiceError('Error recognizing speech. Please try again.');
             stopListening();
@@ -269,7 +288,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
         .then((res) => (res.ok ? res.json() : { data: [] }))
         .then((json) => {
           if (cancelled) return;
-          setCenterOptions((json.data || []).map((c: any) => ({ kind: 'center', ...c })));
+          setCenterOptions((json.data || []).map((c: Omit<CenterOption, 'kind'>) => ({ kind: 'center', ...c })));
           setSuggestionsQuery(query);
         })
         .catch(() => {});
@@ -280,7 +299,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
         sessionTokenRef.current ??= new places.AutocompleteSessionToken();
         autocompleteServiceRef.current.getPlacePredictions(
           { input: query, componentRestrictions: { country: ['in', 'np'] }, sessionToken: sessionTokenRef.current },
-          (predictions: any[] | null, status: string) => {
+          (predictions: google.maps.places.AutocompletePrediction[] | null, status: string) => {
             if (cancelled) return;
             setPlaceOptions(
               status === 'OK' && predictions
@@ -343,7 +362,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
     if (!query || !window.google?.maps?.Geocoder) return;
     new window.google.maps.Geocoder().geocode(
       { address: query, region: 'in' },
-      (results: any[] | null, status: string) => {
+      (results: google.maps.GeocoderResult[] | null, status: string) => {
         const location = status === 'OK' ? results?.[0]?.geometry?.location : null;
         if (!location) {
           setSearchError(`No match for “${query}”. Try a city, area or pincode.`);
@@ -419,15 +438,15 @@ const SearchBar: React.FC<SearchBarProps> = ({
     }
     placesServiceRef.current ??= new places.PlacesService(document.createElement('div'));
     placesServiceRef.current.getDetails(
-      { placeId: option.placeId, fields: ['geometry', 'formatted_address'], sessionToken: sessionTokenRef.current },
-      (place: any, status: string) => {
+      { placeId: option.placeId, fields: ['geometry', 'formatted_address'], sessionToken: sessionTokenRef.current as google.maps.places.AutocompleteSessionToken },
+      (place: google.maps.places.PlaceResult | null, status: string) => {
         sessionTokenRef.current = null; // session ends with the details request
         const location = status === 'OK' ? place?.geometry?.location : null;
         if (!location) {
           geocodeText(`${option.main}, ${option.secondary}`);
           return;
         }
-        const address = place.formatted_address || [option.main, option.secondary].filter(Boolean).join(', ');
+        const address = place!.formatted_address || [option.main, option.secondary].filter(Boolean).join(', ');
         setInputValue(address);
         CenterLocatorAnalytics.searchCenters(address, 0, 'location');
         rememberSearch({
@@ -531,9 +550,9 @@ const SearchBar: React.FC<SearchBarProps> = ({
           if (window.google?.maps?.Geocoder) {
             const geocoder = new window.google.maps.Geocoder();
             const response = await new Promise((resolve, reject) => {
-              geocoder.geocode({ location: { lat: latitude, lng: longitude } }, (results: any, status: any) => {
-                if (status === "OK" && results[0]) {
-                  resolve(results[0].formatted_address);
+              geocoder.geocode({ location: { lat: latitude, lng: longitude } }, (results: google.maps.GeocoderResult[] | null, status: string) => {
+                if (status === "OK" && results![0]) {
+                  resolve(results![0].formatted_address);
                 } else {
                   reject("Unable to find address for this location");
                 }

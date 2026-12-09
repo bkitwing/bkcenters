@@ -98,12 +98,28 @@ function describeIncomplete(writtenAs: string, field: Row['field'], country: 'IN
     : digitCount(national.length, 8, 'Nepal landlines (area code + number)', after);
 }
 
+/** A Strapi relation as returned with populate */
+type StrapiRelation<T> = { data: { attributes: T } | null };
+
+/** A Strapi center with the fields fetchAllCenters asks for */
+interface StrapiPhoneEntry {
+  attributes: {
+    name: string;
+    branch_code: string;
+    mobile: string | null;
+    contact: string | null;
+    district_center?: StrapiRelation<{
+      state_center?: StrapiRelation<{ region_center?: StrapiRelation<{ name: string }> }>;
+    }>;
+  };
+}
+
 async function fetchAllCenters() {
   const fields = [
     'fields[0]=name', 'fields[1]=branch_code', 'fields[2]=mobile', 'fields[3]=contact',
     'populate[district_center][populate][state_center][populate][region_center][fields][0]=name',
   ].join('&');
-  const all: any[] = [];
+  const all: StrapiPhoneEntry[] = [];
   for (let page = 1; ; page++) {
     const res = await fetch(`${STRAPI_BASE_URL}/centers?${fields}&pagination[page]=${page}&pagination[pageSize]=1000`, {
       headers: { Authorization: `Bearer ${STRAPI_TOKEN}` },

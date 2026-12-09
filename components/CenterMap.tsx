@@ -9,8 +9,18 @@ import { calculateCenterDistance, formatDistance } from '@/lib/distanceUtils';
 import { logger } from '@/lib/logger';
 import { CenterLocatorAnalytics } from './GoogleAnalytics';
 
+// Component types of the lazily required @react-google-maps/api (type-only)
+type GoogleMapsApi = typeof import('@react-google-maps/api');
+// Marker also gets animation={null} to stop a bounce; the library documents null
+// for this ("Passing in null will cause any animation to stop") but types it as undefined
+type MarkerComponent = React.ComponentType<
+  Omit<import('@react-google-maps/api').MarkerProps, 'animation'> & { animation?: google.maps.Animation | null }
+>;
+// The map instance carries the last zoom level for the zoom in/out event
+type MapWithPreviousZoom = google.maps.Map & { previousZoom: number };
+
 // Dark mode map styles for Google Maps
-const darkMapStyles: any[] = [
+const darkMapStyles: google.maps.MapTypeStyle[] = [
   { elementType: 'geometry', stylers: [{ color: '#2D2A26' }] },
   { elementType: 'labels.text.stroke', stylers: [{ color: '#1A1815' }] },
   { elementType: 'labels.text.fill', stylers: [{ color: '#A09890' }] },
@@ -165,9 +175,9 @@ const CenterMap: React.FC<CenterMapProps> = ({
   
   // Use our custom Google Maps hook
   const { isLoaded, loadError, hasValidKey } = useGoogleMaps();
-  const [GoogleMap, setGoogleMap] = useState<any>(null);
-  const [Marker, setMarker] = useState<any>(null);
-  const [InfoWindow, setInfoWindow] = useState<any>(null);
+  const [GoogleMap, setGoogleMap] = useState<GoogleMapsApi['GoogleMap'] | null>(null);
+  const [Marker, setMarker] = useState<MarkerComponent | null>(null);
+  const [InfoWindow, setInfoWindow] = useState<GoogleMapsApi['InfoWindow'] | null>(null);
   
   // Distance measurement state
   const [distanceMeasurementMode, setDistanceMeasurementMode] = useState<boolean>(false);
@@ -583,8 +593,8 @@ const CenterMap: React.FC<CenterMapProps> = ({
     map.addListener('zoom_changed', () => {
       const zoom = map.getZoom();
       if (zoom) {
-        CenterLocatorAnalytics.mapInteraction(zoom > (map as any).previousZoom ? 'zoom_in' : 'zoom_out');
-        (map as any).previousZoom = zoom;
+        CenterLocatorAnalytics.mapInteraction(zoom > (map as MapWithPreviousZoom).previousZoom ? 'zoom_in' : 'zoom_out');
+        (map as MapWithPreviousZoom).previousZoom = zoom;
       }
     });
     
@@ -704,7 +714,7 @@ const CenterMap: React.FC<CenterMapProps> = ({
     }
 
     // For nearby centers
-    if ((center as any).is_nearby) {
+    if (center.is_nearby) {
       return {
         path: 'M 0,0 C -2,-20 -10,-22 -10,-30 A 10,10 0 1,1 10,-30 C 10,-22 2,-20 0,0 z',
         fillColor: '#4CAF50', // Green color for nearby centers
@@ -764,7 +774,7 @@ const CenterMap: React.FC<CenterMapProps> = ({
     if (!center.address) return 'Address not available';
     
     const { line1, line2, line3, city, pincode } = center.address;
-    let addressParts = [];
+    const addressParts = [];
     
     if (line1) addressParts.push(line1);
     if (line2) addressParts.push(line2);
