@@ -33,24 +33,25 @@ export async function generateStaticParams() {
 export const dynamicParams = true;
 
 interface DistrictPageProps {
-  params: {
+  params: Promise<{
     region: string;
     state: string;
     district: string;
-  };
+  }>;
 }
 
-export async function generateMetadata({ params }: DistrictPageProps): Promise<Metadata> {
+export async function generateMetadata(props: DistrictPageProps): Promise<Metadata> {
+  const params = await props.params;
   const stateSlug = decodeURIComponent(params.state);
   const districtSlug = decodeURIComponent(params.district);
-  
+
   const [stateFromSlug, districtFromSlug] = await Promise.all([
     getStateBySlug(stateSlug),
     getDistrictBySlug(stateSlug, districtSlug),
   ]);
   const actualState = stateFromSlug || stateSlug;
   const actualDistrict = districtFromSlug || districtSlug;
-  
+
   // Parallel: fetch centers + region (lightweight state→region relation)
   const [centers, actualRegion] = await Promise.all([
     getCentersByDistrict(actualState, actualDistrict),
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: DistrictPageProps): Promise<M
   ]);
   // Unknown city: 404 here too, so the not-found page carries only noindex
   if (centers.length === 0) notFound();
-  
+
   const country = countryLabelFromRegion(actualRegion);
   const title = `${actualDistrict} - Brahma Kumaris Rajyog Meditation Centers - ${actualState}`;
   const description = `Discover ${centers.length} Brahma Kumaris Rajyog meditation centers in ${actualDistrict}, ${actualState}, ${country || actualRegion}.`;
@@ -116,11 +117,12 @@ export async function generateMetadata({ params }: DistrictPageProps): Promise<M
   };
 }
 
-export default async function DistrictPage({ params }: DistrictPageProps) {
+export default async function DistrictPage(props: DistrictPageProps) {
+  const params = await props.params;
   const regionSlug = decodeURIComponent(params.region);
   const stateSlug = decodeURIComponent(params.state);
   const districtSlug = decodeURIComponent(params.district);
-  
+
   // Get actual names from slugs (independent lookups, run together)
   const [regionFromSlug, stateFromSlug, districtFromSlug] = await Promise.all([
     getRegionBySlug(regionSlug),
@@ -130,10 +132,10 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
   const actualRegion = regionFromSlug || regionSlug;
   const actualState = stateFromSlug || stateSlug;
   const actualDistrict = districtFromSlug || districtSlug;
-  
+
   // Get the actual region for this state from our data
   const stateRegion = await getRegionForState(actualState);
-  
+
   // State centers (lightweight, same cached call the state page uses) give the
   // "Other cities in <state>" links with their center counts
   const [centers, stateCenters] = await Promise.all([
@@ -163,7 +165,7 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
   if (actualRegion !== stateRegion && stateRegion !== 'INDIA') {
     return <CanonicalRedirect href={formatCenterUrl(stateRegion, actualState, actualDistrict)} />;
   }
-  
+
   // Base URL for structured data
   const baseUrl = process.env.NODE_ENV === 'development' 
     ? 'http://localhost:5400/centers' 

@@ -36,21 +36,22 @@ interface StateData {
 }
 
 interface RegionPageProps {
-  params: {
+  params: Promise<{
     region: string;
-  };
+  }>;
 }
 
-export async function generateMetadata({ params }: RegionPageProps): Promise<Metadata> {
+export async function generateMetadata(props: RegionPageProps): Promise<Metadata> {
+  const params = await props.params;
   const regionSlug = decodeURIComponent(params.region);
-  const actualRegion = await getRegionBySlug(regionSlug) || regionSlug;
-  
+  const actualRegion = (await getRegionBySlug(regionSlug)) || regionSlug;
+
   // Get state stats (lightweight — no full center objects)
   const states = await getStatesByRegionFast(actualRegion);
   // Unknown region: 404 here too, so the not-found page carries only noindex
   if (states.length === 0) notFound();
   const totalCenters = states.reduce((sum, state) => sum + state.centerCount, 0);
-  
+
   const country = countryLabelFromRegion(actualRegion);
   const areasLabel = stateLevelLabel(actualRegion, { plural: true }).toLowerCase();
   const placesLabel = districtLevelLabel(actualRegion, { plural: true });
@@ -116,10 +117,11 @@ export async function generateMetadata({ params }: RegionPageProps): Promise<Met
   };
 }
 
-export default async function RegionPage({ params }: RegionPageProps) {
+export default async function RegionPage(props: RegionPageProps) {
+  const params = await props.params;
   const regionSlug = decodeURIComponent(params.region);
-  const region = await getRegionBySlug(regionSlug) || regionSlug;
-  
+  const region = (await getRegionBySlug(regionSlug)) || regionSlug;
+
   // State counts (structured data), per-state details for the list and map
   // (top cities, locations), and the other countries in this locator
   const [states, stateDetails, regionNames] = await Promise.all([
@@ -139,10 +141,10 @@ export default async function RegionPage({ params }: RegionPageProps) {
         }))
     )
   ).filter((r) => r.centerCount > 0);
-  
+
   // Calculate totals
   const totalCenters = states.reduce((sum, state) => sum + state.centerCount, 0);
-  
+
   // Base URL for structured data
   const baseUrl = process.env.NODE_ENV === 'development' 
     ? 'http://localhost:5400/centers' 

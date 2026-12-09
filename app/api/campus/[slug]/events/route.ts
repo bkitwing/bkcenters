@@ -8,10 +8,8 @@ import { fetchJbEventsPage } from '@/campuses/jagdamba-bhawan/jb-media-data';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(
-  request: Request,
-  { params }: { params: { slug: string } }
-) {
+export async function GET(request: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   try {
     const campus = getCampus(params.slug);
     if (!campus) {

@@ -33,16 +33,17 @@ export async function generateStaticParams() {
 export const dynamicParams = true;
 
 interface StatePageProps {
-  params: {
+  params: Promise<{
     region: string;
     state: string;
-  };
+  }>;
 }
 
-export async function generateMetadata({ params }: StatePageProps): Promise<Metadata> {
+export async function generateMetadata(props: StatePageProps): Promise<Metadata> {
+  const params = await props.params;
   const stateSlug = decodeURIComponent(params.state);
-  const actualState = await getStateBySlug(stateSlug) || stateSlug;
-  
+  const actualState = (await getStateBySlug(stateSlug)) || stateSlug;
+
   // Lightweight: get region from state→region relation (1 tiny API call)
   const [districts, lightCenters, actualRegion] = await Promise.all([
     getDistrictsByState(actualState),
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: StatePageProps): Promise<Meta
   ]);
   // Unknown state: 404 here too, so the not-found page carries only noindex
   if (lightCenters.length === 0) notFound();
-  
+
   const country = countryLabelFromRegion(actualRegion);
   const placesLabel = districtLevelLabel(actualRegion, { plural: true }).toLowerCase();
   const title = `${actualState} - Brahma Kumaris Rajyog Meditation Centers - ${actualRegion}`;
@@ -112,10 +113,11 @@ export async function generateMetadata({ params }: StatePageProps): Promise<Meta
   };
 }
 
-export default async function StatePage({ params }: StatePageProps) {
+export default async function StatePage(props: StatePageProps) {
+  const params = await props.params;
   const regionSlug = decodeURIComponent(params.region);
   const stateSlug = decodeURIComponent(params.state);
-  
+
   // Get actual region and state names from slugs (independent lookups, run together)
   const [regionFromSlug, stateFromSlug] = await Promise.all([
     getRegionBySlug(regionSlug),
@@ -123,10 +125,10 @@ export default async function StatePage({ params }: StatePageProps) {
   ]);
   const actualRegion = regionFromSlug || regionSlug;
   const actualState = stateFromSlug || stateSlug;
-  
+
   // Get the actual region for this state from our data
   const stateRegion = await getRegionForState(actualState);
-  
+
   const [districts, lightCenters, allStatesInRegion] = await Promise.all([
     getDistrictsByState(actualState),
     getStateCentersLightweight(actualState),
@@ -138,7 +140,7 @@ export default async function StatePage({ params }: StatePageProps) {
     .filter(s => s.name !== actualState)
     .sort((a, b) => b.centerCount - a.centerCount)
     .slice(0, 12);
-  
+
   // Unknown state (typo, old link): 404 instead of an empty page
   if (lightCenters.length === 0) notFound();
 
@@ -147,11 +149,11 @@ export default async function StatePage({ params }: StatePageProps) {
   if (actualRegion !== stateRegion && stateRegion !== 'INDIA') {
     return <CanonicalRedirect href={formatCenterUrl(stateRegion, actualState)} />;
   }
-  
+
   // Summarize centers by district (lightweight data): counts, map position,
   // center locations for distances, and a few area names — most centers first
   const districtSummary = summarizeDistricts(districts, lightCenters);
-  
+
   // Base URL for structured data
   const baseUrl = process.env.NODE_ENV === 'development' 
     ? 'http://localhost:5400/centers' 

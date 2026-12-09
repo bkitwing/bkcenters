@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { reloadNearbyIndexNow } from '@/lib/nearbyIndex';
 
+// Next.js 16: revalidateTag needs a profile. { expire: 0 } drops the cached
+// data now, so the next visit after a Strapi publish gets the new content —
+// what revalidateTag(tag) did before ('max' would serve the old copy once more).
+const NOW = { expire: 0 };
+
 export const dynamic = 'force-dynamic';
 
 const REVALIDATE_SECRET = process.env.REVALIDATE_SECRET || '';
@@ -46,7 +51,7 @@ export async function POST(request: NextRequest) {
     // Pages (state/city lists, nearby centers, search) read the in-memory center
     // index; reload it before marking pages stale so their re-render uses the
     // new Strapi data. Data fetches are cached too, so drop that cache first.
-    revalidateTag('centers-nearby');
+    revalidateTag('centers-nearby', NOW);
     let indexReloaded = true;
     try {
       await reloadNearbyIndexNow();
@@ -59,7 +64,7 @@ export async function POST(request: NextRequest) {
     if (tags && Array.isArray(tags)) {
       for (const t of tags) {
         if (typeof t === 'string' && t.trim()) {
-          revalidateTag(t.trim());
+          revalidateTag(t.trim(), NOW);
           revalidatedTags.push(t.trim());
         }
       }
@@ -67,7 +72,7 @@ export async function POST(request: NextRequest) {
 
     // Revalidate single tag (legacy)
     if (typeof tag === 'string' && tag.trim()) {
-      revalidateTag(tag.trim());
+      revalidateTag(tag.trim(), NOW);
       revalidatedTags.push(tag.trim());
     }
 
@@ -77,7 +82,7 @@ export async function POST(request: NextRequest) {
         'center-count', 'region-names', 'state-names', 'retreat-centers',
         'centers-nearby', 'centers-nearby-bbox',
       ];
-      allTags.forEach((t) => revalidateTag(t));
+      allTags.forEach((t) => revalidateTag(t, NOW));
       revalidatePath('/', 'layout');
       revalidatedPaths.push('/ (all)');
       revalidatedTags.push(...allTags);

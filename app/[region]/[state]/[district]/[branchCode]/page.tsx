@@ -49,15 +49,16 @@ interface CenterWithServices extends Center {
 }
 
 interface CenterPageProps {
-  params: {
+  params: Promise<{
     region: string;
     state: string;
     district: string;
     branchCode: string;
-  };
+  }>;
 }
 
-export async function generateMetadata({ params }: CenterPageProps): Promise<Metadata> {
+export async function generateMetadata(props: CenterPageProps): Promise<Metadata> {
+  const params = await props.params;
   try {
     const center = await getCenterByCode(params.branchCode, params.state, params.district) as CenterWithServices;
     
@@ -174,12 +175,13 @@ function getBaseUrl(): string {
   return 'https://www.brahmakumaris.com/centers';
 }
 
-export default async function CenterPage({ params }: CenterPageProps) {
+export default async function CenterPage(props: CenterPageProps) {
+  const params = await props.params;
   const urlRegion = decodeURIComponent(params.region).toUpperCase();
   const state = decodeURIComponent(params.state);
   const district = decodeURIComponent(params.district);
   const branchCode = decodeURIComponent(params.branchCode);
-  
+
   // Get base URL for constructing absolute URLs (ISR-compatible)
   const baseUrl = getBaseUrl();
 
