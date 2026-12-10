@@ -198,7 +198,16 @@ const SearchBar: React.FC<SearchBarProps> = ({
           recognition.onerror = (event: Event) => {
             console.error('Speech recognition error', event);
             setVoiceError('Error recognizing speech. Please try again.');
-            stopListening();
+            // Stop this recognizer directly: `stopListening` (declared below)
+            // would be the first render's copy, whose `speechRecognition` is
+            // still null, so it never called stop().
+            try {
+              recognition.stop();
+            } catch {
+              // already stopped
+            }
+            setIsListening(false);
+            setInterimTranscript('');
           };
           
           recognition.onend = () => {
