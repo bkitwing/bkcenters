@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowRight, Navigation } from 'lucide-react';
 import {

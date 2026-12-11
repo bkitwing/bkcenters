@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import SearchBar from '@/components/SearchBar';
 import NearbyResultCard, { NearbyCenter } from '@/components/NearbyResultCard';
 import CentersListMapView from '@/components/CentersListMapView';

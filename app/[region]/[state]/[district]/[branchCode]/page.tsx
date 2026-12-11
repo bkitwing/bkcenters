@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { notFound } from 'next/navigation';
 import CanonicalRedirect from '@/components/CanonicalRedirect';
 import CenterMapLazy from '@/components/CenterMapLazy';

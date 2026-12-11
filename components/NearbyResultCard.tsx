@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { Eye, Navigation, Phone } from 'lucide-react';
 import CallNowButton from '@/components/CallNowButton';
 import { Center } from '@/lib/types';

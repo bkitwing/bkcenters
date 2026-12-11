@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { BookOpen, Sparkles, ChevronRight, ArrowRight } from 'lucide-react';
 
 const DAYS = [

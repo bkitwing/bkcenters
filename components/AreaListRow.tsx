@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { ArrowRight, ChevronRight, Navigation } from 'lucide-react';
 import { formatDistanceLabel } from '@/components/NearbyResultCard';
 

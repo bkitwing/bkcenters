@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { ArrowRight, Calendar, Newspaper } from 'lucide-react';
 import { SS_NEWS_TAG_ID, type SsEventPost, type SsNewsPost } from './ss-media-data';
 import { SS_EVENTS_HREF, SS_NEWS_HREF } from './nav';

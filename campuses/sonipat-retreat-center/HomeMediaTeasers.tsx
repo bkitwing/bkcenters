@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { ArrowRight, Newspaper } from 'lucide-react';
 import { SP_NEWS_TAG_ID, type SpNewsPost } from './sp-media-data';
 import { SP_NEWS_HREF } from './nav';

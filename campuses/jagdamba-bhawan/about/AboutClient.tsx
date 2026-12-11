@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, ChevronDown, Compass, Sparkles } from 'lucide-react';
 import type {

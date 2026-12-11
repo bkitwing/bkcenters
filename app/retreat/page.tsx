@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { getRetreatCenters } from '@/lib/serverCenterData';
 import { RETREAT_CENTER_BRANCH_CODES } from '@/lib/retreatCenters';
 import { Metadata } from 'next';

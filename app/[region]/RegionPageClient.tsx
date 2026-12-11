@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { useRouter } from 'next/navigation';
 import SearchBar from '@/components/SearchBar';
 import AreasExplorer, { ExplorerArea } from '@/components/AreasExplorer';

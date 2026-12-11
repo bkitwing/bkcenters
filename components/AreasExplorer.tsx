@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { ArrowRight, Loader2, Navigation, Search } from 'lucide-react';
 import SearchBar from '@/components/SearchBar';
 import CentersListMapView from '@/components/CentersListMapView';

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { formatCenterUrl } from '@/lib/urlUtils';
 import { Center } from '@/lib/types';
 import MapSection from '@/components/MapSection';

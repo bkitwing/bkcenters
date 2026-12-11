@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/app-link'
 import { ArrowRight, Calendar, Newspaper } from 'lucide-react';
 import { JB_NEWS_TAG_ID, type JbEventPost, type JbNewsPost } from './jb-media-data';
 import { JB_EVENTS_HREF, JB_NEWS_HREF } from './nav';

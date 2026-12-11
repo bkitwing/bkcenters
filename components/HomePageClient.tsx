@@ -2,7 +2,7 @@
 
 import { Suspense, useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from '@/components/app-link'
 import dynamic from 'next/dynamic';
 import SearchBar from "@/components/SearchBar";
 import NearbyResultCard, { NearbyCenter, formatDistanceLabel } from "@/components/NearbyResultCard";

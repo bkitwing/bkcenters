@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from '@/components/app-link'
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, MapPin, Sparkles, Flower2 } from "lucide-react";
 import { NotFoundSearch } from "@/components/not-found-search";
