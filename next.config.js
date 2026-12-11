@@ -38,6 +38,18 @@ const nextConfig = {
   // default since Next.js 15; strictNextHead was removed. The old webpack rule
   // for .woff2 files is gone too: nothing imports a .woff2 (the site font comes
   // through next/font/local), and Next.js 16 builds with Turbopack.
+  // A build file that doesn't exist (an old chunk name from an earlier build,
+  // a guessed address) fell through to the [region] pages and answered 200
+  // "Center Not Found". Rewrites "after files" run only once Next found no
+  // real file, so real build files are untouched; /_not-found is the prebuilt
+  // 404 page, status 404.
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [{ source: "/_next/:path*", destination: "/_not-found" }],
+      fallback: [],
+    };
+  },
 };
 
 module.exports = nextConfig;
