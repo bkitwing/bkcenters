@@ -40,6 +40,25 @@ if ! NEXT_DIST_DIR="$target" npm run build; then
     echo "Build failed — the live site keeps running $current. Nothing was switched."
     exit 1
 fi
+# Keep the previous build's CSS and JS. Pages cached before this deploy, by
+# Cloudflare or in a browser, still ask for them; without them those pages
+# can't load their scripts (a 404 since the missing-file rule) until their
+# cache refreshes, up to a day. File names carry a content hash, so old and new
+# never clash. Copied before the switch and the pm2 restart, so the new server
+# knows them; files untouched for 14 days are from builds no cached page still
+# uses. As bkone's scripts/keep-static.sh.
+if [ -d "$current/static" ] && [ -d "$target/static" ]; then
+    kept=0
+    while IFS= read -r f; do
+        if [ ! -e "$target/static/$f" ]; then
+            mkdir -p "$(dirname "$target/static/$f")"
+            cp -p "$current/static/$f" "$target/static/$f"
+            kept=$((kept + 1))
+        fi
+    done < <(cd "$current/static" && find . -type f)
+    find "$target/static" -type f -mtime +14 -delete
+    echo "Kept $kept files from the previous build ($current/static)"
+fi
 echo "$target" > .next-current
 
 # Step 5: Restart PM2 (zero-downtime swap)
