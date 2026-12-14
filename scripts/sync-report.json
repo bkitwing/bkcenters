@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-11-24T00:10:37.581Z",
+  "timestamp": "2026-12-14T03:24:48.734Z",
   "mode": "india",
   "dryRun": false,
   "strapi": "https://webapp.brahmakumaris.com/api",
   "summary": {
-    "created": 6,
-    "updated": 8,
+    "created": 0,
+    "updated": 30,
     "deleted": 0,
     "orphans": 0
   },
@@ -14,211 +14,555 @@
     "states": [],
     "regions": []
   },
-  "created": [
-    {
-      "branch_code": "05976",
-      "name": "Ghaziabad Avantika Colony",
-      "district": "Ghaziabad",
-      "state": "Uttar Pradesh",
-      "region": "India"
-    },
-    {
-      "branch_code": "05977",
-      "name": "Mungeli Karhi",
-      "district": "Mungeli",
-      "state": "Chhattisgarh",
-      "region": "India"
-    },
-    {
-      "branch_code": "05978",
-      "name": "Dindori (lormi)",
-      "district": "Mungeli",
-      "state": "Chhattisgarh",
-      "region": "India"
-    },
-    {
-      "branch_code": "05979",
-      "name": "Proddatur Modampalli",
-      "district": "Kadapa",
-      "state": "Andhra Pradesh",
-      "region": "India"
-    },
-    {
-      "branch_code": "05980",
-      "name": "Jaipur Patrakar Colony",
-      "district": "Jaipur",
-      "state": "Rajasthan",
-      "region": "India"
-    },
-    {
-      "branch_code": "05981",
-      "name": "Radaur S U Singh Colony",
-      "district": "Yamuna Nagar",
-      "state": "Haryana",
-      "region": "India"
-    }
-  ],
+  "created": [],
   "updated": [
     {
-      "branch_code": "01297",
-      "name": "Gooty (anantapur)",
+      "branch_code": "00130",
+      "name": "Balangir",
       "changes": [
         {
-          "field": "address_line1",
-          "from": "D No: 7/87, Old Society Bank Building",
-          "to": "D No: 141, Street No: 430"
-        },
-        {
-          "field": "address_line2",
-          "from": "Church Road, Gooty Fort Road",
-          "to": "Asha Nagar, Near Sabiha Iron Traders"
-        },
-        {
-          "field": "latitude",
-          "from": 15.1177691,
-          "to": 15.110542
-        },
-        {
-          "field": "longitude",
-          "from": 77.6393196,
-          "to": 77.637359
+          "field": "mobile",
+          "from": "8895253739, 8249547972",
+          "to": "8249411847"
         }
       ]
     },
     {
-      "branch_code": "01609",
-      "name": "Nagapattinam",
+      "branch_code": "00799",
+      "name": "Alwar Tijara Road",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "9460472870, 9414334511",
+          "to": "9414334511, 8949179657"
+        }
+      ]
+    },
+    {
+      "branch_code": "00869",
+      "name": "Banda (up)",
       "changes": [
         {
           "field": "address_line1",
-          "from": "H.No. 26/2",
-          "to": "H.No. 19"
+          "from": "Sri Singh Vahini Devi Mandir",
+          "to": "Geeta Gyan Bhawan"
         },
         {
           "field": "address_line2",
-          "from": "1st Floor",
-          "to": "Kaliyapillai Sandhu"
+          "from": "Katra Road",
+          "to": "Adarsh Nagar, Tindwari Road"
+        },
+        {
+          "field": "mobile",
+          "from": "9140475822, 7014163469",
+          "to": "9140475822, 9450143811"
+        },
+        {
+          "field": "latitude",
+          "from": 25.4780616,
+          "to": 25.493433
+        },
+        {
+          "field": "longitude",
+          "from": 80.3275116,
+          "to": 80.369735
+        }
+      ]
+    },
+    {
+      "branch_code": "01063",
+      "name": "Sohela",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "9078559466",
+          "to": "8018314777"
+        }
+      ]
+    },
+    {
+      "branch_code": "01605",
+      "name": "Kanchipuram",
+      "changes": [
+        {
+          "field": "address_line1",
+          "from": "H No: 21",
+          "to": "H No: 25"
+        },
+        {
+          "field": "address_line2",
+          "from": "Lingappan Street",
+          "to": "2nd Street, Ellappa Nagar"
         },
         {
           "field": "address_line3",
-          "from": "V.O.C. Street",
-          "to": "Ayyanar Sannathi"
-        },
-        {
-          "field": "mobile",
-          "from": "",
-          "to": "9080858381, 9487651297"
+          "from": "Near Sri Ekambaranadar Temple",
+          "to": "Near Collector Office"
         },
         {
           "field": "latitude",
-          "from": 10.7681399,
-          "to": 10.767886
+          "from": 12.845421,
+          "to": 12.820653
         },
         {
           "field": "longitude",
-          "from": 79.8402669,
-          "to": 79.842723
+          "from": 79.698038,
+          "to": 79.699937
         }
       ]
     },
     {
-      "branch_code": "02595",
-      "name": "Mysuru Ramakrishna Nagar",
-      "changes": [
-        {
-          "field": "mobile",
-          "from": "9900358413, 9035499682",
-          "to": "9740368930"
-        }
-      ]
-    },
-    {
-      "branch_code": "02817",
-      "name": "Madurai Tirupparankundram",
+      "branch_code": "01606",
+      "name": "Karaikudi",
       "changes": [
         {
           "field": "address_line1",
-          "from": "24, 3rd Cross Street, Mini Colony",
-          "to": "H.No: 237"
+          "from": "H.No: 5/1 Middle Lane, Chendur Illam",
+          "to": "H.No: 47"
         },
         {
           "field": "address_line2",
-          "from": "Near Indira Gandhi School, Thirunagar",
-          "to": "Big Car Street"
+          "from": "Annamalai Chettiar Street",
+          "to": "Perumal Koil South Street"
         },
         {
-          "field": "mobile",
-          "from": "9488540315",
-          "to": "9488540315, 9489447303"
+          "field": "address_line3",
+          "from": "Sekkalai",
+          "to": "Senjai"
         },
         {
           "field": "latitude",
-          "from": 9.883347,
-          "to": 9.879805
+          "from": 10.08155,
+          "to": 10.060712
         },
         {
           "field": "longitude",
-          "from": 78.054597,
-          "to": 78.066991
+          "from": 78.776272,
+          "to": 78.767433
         }
       ]
     },
     {
-      "branch_code": "03377",
-      "name": "Bengaluru Vasanth Nagar",
+      "branch_code": "01631",
+      "name": "Barhaj",
+      "changes": [
+        {
+          "field": "contact",
+          "from": "05561- 265719",
+          "to": ""
+        },
+        {
+          "field": "mobile",
+          "from": "9118117574",
+          "to": "8707635414, 9260997754"
+        }
+      ]
+    },
+    {
+      "branch_code": "01710",
+      "name": "Byndoor",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "8921342804",
+          "to": "9037247248"
+        }
+      ]
+    },
+    {
+      "branch_code": "01763",
+      "name": "Farrukhabad Allah Nagar",
+      "changes": [
+        {
+          "field": "name",
+          "from": "Farrukhabad Nehru Road",
+          "to": "Farrukhabad Allah Nagar"
+        },
+        {
+          "field": "slug",
+          "from": "farrukhabad-nehru-road",
+          "to": "farrukhabad-allah-nagar"
+        }
+      ]
+    },
+    {
+      "branch_code": "01771",
+      "name": "Binka Nilakantha Nagar",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "8249431551",
+          "to": "9078559466"
+        }
+      ]
+    },
+    {
+      "branch_code": "01775",
+      "name": "Ib Thermal",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "7609928439",
+          "to": "8327721196"
+        }
+      ]
+    },
+    {
+      "branch_code": "01825",
+      "name": "Mudbidri",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "7353406546",
+          "to": "8921342804"
+        }
+      ]
+    },
+    {
+      "branch_code": "02044",
+      "name": "Redhakhol",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "9938234158, 8917272449",
+          "to": "8249547972, 9938234158"
+        }
+      ]
+    },
+    {
+      "branch_code": "02292",
+      "name": "Dunguripali",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "8847882110",
+          "to": "8658197221"
+        }
+      ]
+    },
+    {
+      "branch_code": "02296",
+      "name": "Burla Contactor Colony",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "8249411847, 9658073183",
+          "to": "8917272449"
+        }
+      ]
+    },
+    {
+      "branch_code": "02986",
+      "name": "Ibrahimpatnam",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "8179363729, 7997163729",
+          "to": "9701227280"
+        }
+      ]
+    },
+    {
+      "branch_code": "03143",
+      "name": "Badiadka",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "9902333272",
+          "to": "7353406546"
+        }
+      ]
+    },
+    {
+      "branch_code": "03389",
+      "name": "Kantabanji",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "9777439550",
+          "to": "9556312030"
+        }
+      ]
+    },
+    {
+      "branch_code": "03419",
+      "name": "Chennai Madipakkam",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "9840696100",
+          "to": "9840157158"
+        }
+      ]
+    },
+    {
+      "branch_code": "03479",
+      "name": "Chennai Ambattur",
       "changes": [
         {
           "field": "address_line1",
-          "from": "H.No: 21",
-          "to": "H.No: 40"
+          "from": "No: 81",
+          "to": "Plot No: 8"
         },
         {
           "field": "address_line2",
-          "from": "5th Cross Road, 11th Main",
-          "to": "5th Cross Road"
+          "from": "Mounasamy Madam Street",
+          "to": "Manthoppu Main Road"
+        },
+        {
+          "field": "address_line3",
+          "from": "Venkatapuram",
+          "to": "Krishnapuram Extension, Ambattur"
+        },
+        {
+          "field": "contact",
+          "from": "44-26580788",
+          "to": ""
+        },
+        {
+          "field": "mobile",
+          "from": "9940045261",
+          "to": "9940045261, 7397335597"
         },
         {
           "field": "latitude",
-          "from": 12.99226,
-          "to": 12.991951
+          "from": 13.122176,
+          "to": 13.119527
         },
         {
           "field": "longitude",
-          "from": 77.59118,
-          "to": 77.591089
+          "from": 80.150999,
+          "to": 80.145737
         }
       ]
     },
     {
-      "branch_code": "04958",
-      "name": "Doddaballapura Tyagaraj Nagar",
+      "branch_code": "03993",
+      "name": "Purunakatak",
       "changes": [
         {
           "field": "mobile",
-          "from": "8095011290, 9008853473",
-          "to": "9008853473, 8073724849"
+          "from": "8249391179, 9556605375",
+          "to": "6371580609"
         }
       ]
     },
     {
-      "branch_code": "04997",
-      "name": "Rajanukunte",
+      "branch_code": "03994",
+      "name": "Tusra (balangir)",
       "changes": [
         {
           "field": "mobile",
-          "from": "9008853473, 8073724849",
-          "to": "9008444070, 8073730634"
+          "from": "7751906719",
+          "to": "8249821412"
         }
       ]
     },
     {
-      "branch_code": "05518",
-      "name": "Bengaluru Shivashakti Nagar",
+      "branch_code": "04024",
+      "name": "New Delhi New Rajender Nagar",
+      "changes": [
+        {
+          "field": "address_line1",
+          "from": "D Block, 173, Ground Floor",
+          "to": "Plot 3, Site 7, First Floor"
+        },
+        {
+          "field": "address_line2",
+          "from": "Near Andh Maha Vidyalaya",
+          "to": "Near Police Station"
+        },
+        {
+          "field": "latitude",
+          "from": 28.6372021,
+          "to": 28.634993
+        },
+        {
+          "field": "longitude",
+          "from": 77.180975,
+          "to": 77.181853
+        }
+      ]
+    },
+    {
+      "branch_code": "04151",
+      "name": "New Delhi Ali Vihar",
       "changes": [
         {
           "field": "mobile",
-          "from": "9008444070, 8073725716",
-          "to": "8095011290"
+          "from": "8800535958, 9958285588",
+          "to": "8800535958, 8368542871"
+        }
+      ]
+    },
+    {
+      "branch_code": "04429",
+      "name": "Biswan",
+      "changes": [
+        {
+          "field": "address_line1",
+          "from": "Plot No: 494",
+          "to": "Atma Anubhuti Bhawan"
+        },
+        {
+          "field": "address_line2",
+          "from": "Beside Jahagirabad Bus Stop",
+          "to": "Gopal Nagar, Beljharia"
+        },
+        {
+          "field": "address_line3",
+          "from": "Sh-30b",
+          "to": "Sidhauli Road"
+        },
+        {
+          "field": "mobile",
+          "from": "9450151404,  9450403119",
+          "to": "9450151404, 9450403119"
+        },
+        {
+          "field": "latitude",
+          "from": 27.492456,
+          "to": 27.484069
+        },
+        {
+          "field": "longitude",
+          "from": 81.00257,
+          "to": 80.988532
+        }
+      ]
+    },
+    {
+      "branch_code": "04468",
+      "name": "Noida Sector 48",
+      "changes": [
+        {
+          "field": "address_line1",
+          "from": "H No: D-116, Gate No:2, Om Shanti Bhawan",
+          "to": "H No: C-104, First Floor"
+        },
+        {
+          "field": "address_line2",
+          "from": "Near Jagron Public School, Main Street",
+          "to": "Near C Block Park"
+        },
+        {
+          "field": "address_line3",
+          "from": "Block D, Sector-48, Noida",
+          "to": "Block C, Sector-48, Noida"
+        },
+        {
+          "field": "latitude",
+          "from": 28.553379,
+          "to": 28.555507
+        },
+        {
+          "field": "longitude",
+          "from": 77.370887,
+          "to": 77.369772
+        }
+      ]
+    },
+    {
+      "branch_code": "05034",
+      "name": "Vadodara Kalali",
+      "changes": [
+        {
+          "field": "address_line1",
+          "from": "H No: T-87, Auro Ville 2",
+          "to": "H No: 4, Vedant Lifestyle"
+        },
+        {
+          "field": "address_line2",
+          "from": "Near Lotus Court",
+          "to": "Opp: Shivansh Sharnam"
+        },
+        {
+          "field": "address_line3",
+          "from": "Opp: C.M.Patel Farm, Kalali",
+          "to": "Behind Dps School, Kalali"
+        },
+        {
+          "field": "mobile",
+          "from": "9427313495",
+          "to": "9427313495, 9827005678"
+        },
+        {
+          "field": "latitude",
+          "from": 22.25362,
+          "to": 22.262346
+        },
+        {
+          "field": "longitude",
+          "from": 73.15172,
+          "to": 73.155409
+        }
+      ]
+    },
+    {
+      "branch_code": "05764",
+      "name": "Khairthal Jasoriya Colony",
+      "changes": [
+        {
+          "field": "mobile",
+          "from": "9461041211, 7024954319",
+          "to": "7014954319, 9461041211"
+        }
+      ]
+    },
+    {
+      "branch_code": "05928",
+      "name": "Pirnagra",
+      "changes": [
+        {
+          "field": "address_line1",
+          "from": "Khasra No-2158, Khata No-270",
+          "to": "Khasra No-2158, Khata No-270, Light House"
+        }
+      ]
+    },
+    {
+      "branch_code": "05959",
+      "name": "Loni Indrapuri Vistar",
+      "changes": [
+        {
+          "field": "name",
+          "from": "Loni Balram Nagar",
+          "to": "Loni Indrapuri Vistar"
+        },
+        {
+          "field": "slug",
+          "from": "loni-balram-nagar",
+          "to": "loni-indrapuri-vistar"
+        },
+        {
+          "field": "address_line1",
+          "from": "B-57, Ground And First Floor",
+          "to": "A-14a, Near Mavi Hospital"
+        },
+        {
+          "field": "address_line2",
+          "from": "Main Road, B Block, Near Dr. Deepak Gupta Clinic",
+          "to": "Indrapuri Vistar"
+        },
+        {
+          "field": "address_line3",
+          "from": "Balram Nagar",
+          "to": "Loni Dehat"
+        },
+        {
+          "field": "mobile",
+          "from": "8368816035, 8527018052, 7048943610",
+          "to": "8368816035"
+        },
+        {
+          "field": "latitude",
+          "from": 28.7413881,
+          "to": 28.726896
+        },
+        {
+          "field": "longitude",
+          "from": 77.28652,
+          "to": 77.288299
         }
       ]
     }
