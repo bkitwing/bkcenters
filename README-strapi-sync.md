@@ -101,6 +101,7 @@ PAD_NEPAL_PASS=...
 | `npm run sync:apply -- --yes` | No questions (cron/unattended). Refuses if India would delete more than 50 centers (`--max-deletes=N` to change) |
 | `npm run sync:revalidate` | Refresh the live website cache again |
 | `npm run sync:fetch` | Only download the PAD files (no Strapi access) |
+| `npm run sync:indexnow` | Report every page in the live sitemap to IndexNow (`--codes=01763,05959` for only those centers, `--dry-run` to list without sending) |
 
 **Safety built in:**
 
@@ -111,6 +112,12 @@ PAD_NEPAL_PASS=...
 - Always targets **webapp.brahmakumaris.com** (fast). Portal is the same database, so there's no separate portal sync.
 
 After applying, commit `Centers_Raw.json` and `scripts/sync-report.json` to keep the data snapshot in git.
+
+**IndexNow (Bing, and the AI assistants that search on Bing):** after applying, `sync:apply` also tells IndexNow which pages changed: each changed, new, renamed or deleted center's page (old and new URL), plus its district and state pages, and the region pages when centers were added or removed. Bing, Yandex, Naver and Seznam then re-crawl those pages within minutes. Google doesn't use IndexNow; it reads the sitemap. Skip it with `--no-indexnow`.
+
+- The key file `public/12f9c1067c7a880759460bf64d2015e8.txt` is served at `/centers/12f9c1067c7a880759460bf64d2015e8.txt`. The key is public by design, and it only covers URLs under `/centers/`.
+- Pings only work once that file is live (after the next `build.sh`). Before that, IndexNow answers HTTP 403 and the sync just prints a warning.
+- After the first deploy, run `npm run sync:indexnow` once, so Bing gets every page.
 
 ---
 

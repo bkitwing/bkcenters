@@ -16,6 +16,11 @@
  *                          Interactive runs only warn — PAD is the master.
  *   --force-fetch          Accept a PAD feed even if it shrank by more than 5%
  *   --no-revalidate        Don't refresh the live website cache after applying
+ *   --no-indexnow          Don't tell Bing & co. (IndexNow) which pages changed
+ *
+ *   npm run sync:indexnow  Report every page in the live sitemap to IndexNow (once, after
+ *                          the first deploy). --codes=01763,05959 reports only those
+ *                          centers' pages; --dry-run lists them without sending.
  *
  * Safety (why this is non-breaking):
  *   1. A new PAD download only replaces the raw file after validation (complete, not
@@ -306,6 +311,121 @@ async function revalidateLiveSite() {
   }
 }
 
+// ---------------------------------------------------------------- IndexNow
+// Tells Bing (and Yandex, Naver, Seznam; not Google) which pages changed, so they
+// re-crawl them within minutes instead of days. ChatGPT and Copilot search on Bing.
+// The key is public by design: public/<key>.txt is served at /centers/<key>.txt,
+// which authorises URLs under /centers/ only.
+const SITE = 'https://www.brahmakumaris.com';
+const INDEXNOW_KEY = process.env.INDEXNOW_KEY || '12f9c1067c7a880759460bf64d2015e8';
+const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
+const INDEXNOW_MAX_URLS = 10000; // per request, IndexNow's limit
+
+// Same as slugify() in lib/sitemap.ts, so the URLs match the sitemap exactly
+const urlPart = value => encodeURIComponent(String(value || '').toLowerCase().replace(/\s+/g, '-'));
+
+/** Center page plus its district and state pages (and region, if asked) for these branch codes, as Strapi has them now. */
+async function pageUrlsForCodes(codes, { withRegion = false } = {}) {
+  const urls = new Set();
+  const list = [...new Set(codes)].filter(Boolean);
+  for (let i = 0; i < list.length; i += 100) {
+    const filters = list.slice(i, i + 100)
+      .map((code, j) => `filters[branch_code][$in][${j}]=${encodeURIComponent(code)}`)
+      .join('&');
+    const query =
+      `${STRAPI_URL}/centers?${filters}&fields[0]=slug&fields[1]=name` +
+      '&populate[district_center][fields][0]=name' +
+      '&populate[district_center][populate][state_center][fields][0]=name' +
+      '&populate[district_center][populate][state_center][populate][region_center][fields][0]=name' +
+      '&pagination[pageSize]=100';
+    const res = await fetch(query, {
+      headers: { Authorization: `Bearer ${process.env.STRAPI_TOKEN}` },
+      signal: AbortSignal.timeout(60000),
+    });
+    if (!res.ok) throw new Error(`Strapi returned HTTP ${res.status}`);
+    const json = await res.json();
+    for (const row of json.data || []) {
+      const a = row.attributes || row;
+      const district = a.district_center?.data?.attributes;
+      const state = district?.state_center?.data?.attributes;
+      const region = state?.region_center?.data?.attributes;
+      if (!district || !state || !region) continue;
+      const regionUrl = `${SITE}/centers/${urlPart(region.name)}`;
+      const stateUrl = `${regionUrl}/${urlPart(state.name)}`;
+      const districtUrl = `${stateUrl}/${urlPart(district.name)}`;
+      const slug = a.slug || String(a.name || '').toLowerCase().replace(/\s+/g, '-');
+      urls.add(`${districtUrl}/${encodeURIComponent(slug)}`);
+      urls.add(districtUrl);
+      urls.add(stateUrl);
+      if (withRegion) urls.add(regionUrl);
+    }
+  }
+  return urls;
+}
+
+async function submitIndexNow(urls, { dryRun = false } = {}) {
+  const list = [...urls];
+  if (list.length === 0) {
+    console.log('  IndexNow: no pages to report.');
+    return;
+  }
+  if (dryRun) {
+    console.log(`  IndexNow (dry run, nothing sent): would report ${list.length} pages`);
+    list.slice(0, 25).forEach(u => console.log(`    ${u}`));
+    if (list.length > 25) console.log(`    … and ${list.length - 25} more`);
+    return;
+  }
+  const keyLocation = `${SITE}/centers/${INDEXNOW_KEY}.txt`;
+  for (let i = 0; i < list.length; i += INDEXNOW_MAX_URLS) {
+    const urlList = list.slice(i, i + INDEXNOW_MAX_URLS);
+    try {
+      const res = await fetch(INDEXNOW_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({ host: new URL(SITE).host, key: INDEXNOW_KEY, keyLocation, urlList }),
+        signal: AbortSignal.timeout(60000),
+      });
+      if (res.status === 200 || res.status === 202) {
+        console.log(`  ✓ IndexNow: reported ${urlList.length} pages to Bing & co.`);
+      } else if (res.status === 403) {
+        console.log(`  ⚠ IndexNow refused the key (HTTP 403): is ${keyLocation} live? It goes live with the next build.sh deploy.`);
+      } else {
+        console.log(`  ⚠ IndexNow returned HTTP ${res.status}. Retry: npm run sync:indexnow -- --codes=<branch codes>`);
+      }
+    } catch (err) {
+      console.log(`  ⚠ IndexNow failed (${err.message}). Retry: npm run sync:indexnow -- --codes=<branch codes>`);
+    }
+  }
+}
+
+/** Branch codes in the plans, by when their pages should be read: before applying (old URLs) or after (new URLs). */
+function planCodes(plans, which) {
+  const codes = [];
+  for (const country of countries) {
+    const plan = plans[country];
+    if (!plan) continue;
+    if (which === 'before') codes.push(...plan.updated.map(u => u.branch_code), ...plan.deleted.map(d => d.branch_code));
+    else codes.push(...plan.created.map(c => c.branch_code), ...plan.updated.map(u => u.branch_code));
+  }
+  return codes;
+}
+
+async function indexnowCommand() {
+  const dryRun = flag('dry-run');
+  const codes = (flagValue('codes') || '').split(',').map(c => c.trim()).filter(Boolean);
+  if (codes.length) {
+    banner(`IndexNow: pages of ${codes.length} center(s)`);
+    await submitIndexNow(await pageUrlsForCodes(codes), { dryRun });
+    return;
+  }
+  banner('IndexNow: every page in the live sitemap');
+  const res = await fetch(`${SITE}/centers/sitemap.xml`, { signal: AbortSignal.timeout(120000) });
+  if (!res.ok) throw new Error(`sitemap returned HTTP ${res.status}`);
+  const xml = await res.text();
+  const urls = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim()));
+  await submitIndexNow(urls, { dryRun });
+}
+
 // ---------------------------------------------------------------- commands
 async function prepare(runDir) {
   if (!flag('no-fetch')) {
@@ -373,6 +493,18 @@ async function apply() {
     }
   }
 
+  // Pages as they are now (renamed and deleted centers' old URLs), for IndexNow after applying
+  const useIndexNow = !flag('no-indexnow');
+  const countsChange = countries.some(c => plans[c].summary.created + plans[c].summary.deleted > 0);
+  let pagesBefore = new Set();
+  if (useIndexNow) {
+    try {
+      pagesBefore = await pageUrlsForCodes(planCodes(plans, 'before'), { withRegion: countsChange });
+    } catch (err) {
+      console.log(`  (IndexNow: couldn't read the current pages from Strapi: ${err.message})`);
+    }
+  }
+
   const results = {};
   for (const country of countries) {
     const s = plans[country].summary;
@@ -400,6 +532,14 @@ async function apply() {
   if (!flag('no-revalidate') && Object.values(results).some(r => r === 'done')) {
     await revalidateLiveSite();
   }
+  if (useIndexNow && Object.values(results).some(r => r === 'done')) {
+    try {
+      const pagesAfter = await pageUrlsForCodes(planCodes(plans, 'after'), { withRegion: countsChange });
+      await submitIndexNow(new Set([...pagesBefore, ...pagesAfter]));
+    } catch (err) {
+      console.log(`  ⚠ IndexNow skipped (${err.message}). Retry: npm run sync:indexnow -- --codes=<branch codes>`);
+    }
+  }
   console.log(`  Reports: ${rel(runDir)}/`);
   console.log('  Tip: commit Centers_Raw.json + scripts/sync-report.json to keep the data snapshot in git.\n');
   if (Object.values(results).some(r => r.startsWith('FAILED'))) process.exit(1);
@@ -421,6 +561,10 @@ Options (add after "--", e.g. npm run sync:apply -- --india):
   --max-deletes=N           With --yes: allow India to delete up to N centers (default ${MAX_DELETES})
   --force-fetch             Accept a PAD feed that shrank by more than ${MAX_SHRINK * 100}%
   --no-revalidate           Don't refresh the live website cache
+  --no-indexnow             Don't tell Bing & co. which pages changed
+
+  npm run sync:indexnow     Report every page in the live sitemap to IndexNow (once, after deploy)
+    -- --codes=01763,05959  Only these centers' pages      -- --dry-run  List without sending
 
 Strapi target: ${STRAPI_URL}
 `);
@@ -434,6 +578,7 @@ const commands = {
     for (const country of countries) await fetchFeed(country);
   },
   revalidate: revalidateLiveSite,
+  indexnow: indexnowCommand,
   help,
 };
 

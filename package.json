@@ -14,6 +14,7 @@
     "sync:apply": "node scripts/pad-sync.js apply",
     "sync:fetch": "node scripts/pad-sync.js fetch",
     "sync:revalidate": "node scripts/pad-sync.js revalidate",
+    "sync:indexnow": "node scripts/pad-sync.js indexnow",
     "strapi-sync": "node scripts/strapi-sync.js",
     "strapi-sync:dry": "node scripts/strapi-sync.js --dry-run",
     "strapi-sync:nepal": "node scripts/strapi-sync.js --nepal",
