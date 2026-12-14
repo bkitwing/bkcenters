@@ -6,7 +6,7 @@ import CallNowButton from '@/components/CallNowButton';
 import { Center } from '@/lib/types';
 import { formatCenterUrl } from '@/lib/urlUtils';
 import { CenterLocatorAnalytics } from '@/components/GoogleAnalytics';
-import { callableNumbers } from '@/lib/phone';
+import { callableNumbers, phoneToTel } from '@/lib/phone';
 
 export type NearbyCenter = Center & { distance?: number };
 
@@ -68,7 +68,11 @@ export default function NearbyResultCard({
   const distanceLabel = formatDistanceLabel(center.distance);
   const isClosest = index === 0 && Boolean(closestLabel);
   // Same rule CallNowButton uses (it renders nothing without a callable number)
-  const hasPhone = callableNumbers(center.mobile, center.contact, center.region).length > 0;
+  const phones = callableNumbers(center.mobile, center.contact, center.region);
+  const hasPhone = phones.length > 0;
+  // First number as text too, so search engines and AI answers that read the
+  // list (district pages rank for small towns) can quote it
+  const primaryPhone = phones[0]?.trim().replace(/\s*-\s*/g, '-');
 
   return (
     <article
@@ -131,6 +135,22 @@ export default function NearbyResultCard({
               }`}
             >
               {address}
+            </p>
+          )}
+
+          {primaryPhone && variant === 'list' && (
+            <p className="mt-1 text-sm leading-snug">
+              <a
+                href={phoneToTel(primaryPhone, center.region)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  CenterLocatorAnalytics.contactCenter(center);
+                }}
+                className="inline-flex items-center gap-1.5 font-medium tabular-nums text-neutral-700 dark:text-neutral-200 hover:text-spirit-purple-700 dark:hover:text-spirit-purple-300"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0 text-spirit-gold-500" aria-hidden />
+                {primaryPhone}
+              </a>
             </p>
           )}
         </div>

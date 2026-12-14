@@ -2,6 +2,7 @@
 
 import { Center, NewsPost, EventPost } from '@/lib/types';
 import { toIsoCountryCode } from '@/lib/countryUtils';
+import { callableNumbers, internationalNumber } from '@/lib/phone';
 
 interface OrganizationSchemaProps {
   baseUrl?: string;
@@ -61,6 +62,17 @@ export function OrganizationSchema({ baseUrl = 'https://www.brahmakumaris.com' }
   );
 }
 
+/**
+ * One phone number in international form (+91…, +977…) for JSON-LD, where
+ * `telephone` holds a single number: the center's first callable one. The
+ * stored fields often list several ("9407099250, 9425169073").
+ */
+function primaryTelephone(center: Center): string | undefined {
+  const first = callableNumbers(center.mobile, center.contact, center.region)[0];
+  if (!first) return undefined;
+  return internationalNumber(first, center.region) || first.trim();
+}
+
 interface LocalBusinessSchemaProps {
   center: Center;
   pageUrl: string;
@@ -90,7 +102,7 @@ export function LocalBusinessSchema({
 
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'Place', 'SpiritualOrganization'],
+    '@type': 'LocalBusiness',
     '@id': pageUrl,
     name: center.name,
     description: description || `Brahma Kumaris Rajyoga Meditation Center - ${center.name}. Free meditation classes and spiritual courses available.`,
@@ -111,7 +123,7 @@ export function LocalBusinessSchema({
       latitude: parseFloat(center.coords[0]),
       longitude: parseFloat(center.coords[1]),
     } : undefined,
-    telephone: center.mobile || center.contact || undefined,
+    telephone: primaryTelephone(center),
     email: center.email || undefined,
     priceRange: 'Free',
     ...(omitOpeningHours
@@ -413,110 +425,6 @@ export function CourseSchema({ centerName, centerUrl }: CourseSchemaProps) {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
-
-interface EventSchemaProps {
-  center: Center;
-  centerUrl: string;
-}
-
-export function EventSchema({ center, centerUrl }: EventSchemaProps) {
-  const address = {
-    '@type': 'PostalAddress',
-    streetAddress: [center.address?.line1, center.address?.line2, center.address?.line3].filter(Boolean).join(', '),
-    addressLocality: center.address?.city || center.district,
-    addressRegion: center.state,
-    postalCode: center.address?.pincode || '',
-    addressCountry: toIsoCountryCode(center.country || center.region),
-  };
-
-  // Calculate next Monday as the startDate for the recurring event
-  const now = new Date();
-  const dayOfWeek = now.getDay(); // 0=Sun, 1=Mon, ...
-  const daysUntilNextMonday = dayOfWeek === 0 ? 1 : dayOfWeek === 1 ? 0 : 8 - dayOfWeek;
-  const nextMonday = new Date(now);
-  nextMonday.setDate(now.getDate() + daysUntilNextMonday);
-  const startDateStr = nextMonday.toISOString().split('T')[0] + 'T07:00:00+05:30';
-
-  // End date is 1 year from start for recurring schedule visibility
-  const endDate = new Date(nextMonday);
-  endDate.setFullYear(endDate.getFullYear() + 1);
-  const endDateStr = endDate.toISOString().split('T')[0] + 'T20:00:00+05:30';
-
-  const schema: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'Event',
-    name: `Rajyoga Meditation Class at ${center.name}`,
-    description: `Free Rajyoga meditation class at ${center.name}, a Brahma Kumaris center in ${center.district}, ${center.state}. Open to all, no prior experience required. Classes typically held daily — morning (7:00–9:00 AM) and evening (5:00–8:00 PM). Kindly call to confirm timings before visiting.`,
-    startDate: startDateStr,
-    endDate: endDateStr,
-    eventSchedule: {
-      '@type': 'Schedule',
-      repeatFrequency: 'P1D',
-      byDay: [
-        'https://schema.org/Monday',
-        'https://schema.org/Tuesday',
-        'https://schema.org/Wednesday',
-        'https://schema.org/Thursday',
-        'https://schema.org/Friday',
-        'https://schema.org/Saturday',
-        'https://schema.org/Sunday',
-      ],
-      startTime: '07:00:00+05:30',
-      endTime: '09:00:00+05:30',
-      scheduleTimezone: 'Asia/Kolkata',
-    },
-    organizer: {
-      '@type': 'Organization',
-      '@id': 'https://www.brahmakumaris.com/#organization',
-      name: 'Brahma Kumaris',
-      url: 'https://www.brahmakumaris.com',
-    },
-    performer: {
-      '@type': 'Organization',
-      name: 'Brahma Kumaris',
-      url: 'https://www.brahmakumaris.com',
-    },
-    location: {
-      '@type': 'Place',
-      name: center.name,
-      address,
-      ...(center.coords && center.coords.length === 2 ? {
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: parseFloat(center.coords[0]),
-          longitude: parseFloat(center.coords[1]),
-        },
-      } : {}),
-    },
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    eventStatus: 'https://schema.org/EventScheduled',
-    isAccessibleForFree: true,
-    url: centerUrl,
-    image: 'https://www.brahmakumaris.com/centers/brahma-kumaris-logo.webp',
-    inLanguage: 'en',
-    audience: {
-      '@type': 'Audience',
-      audienceType: 'General Public',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'INR',
-      availability: 'https://schema.org/InStock',
-      url: centerUrl,
-      validFrom: startDateStr,
-    },
-  };
-
-  const cleanEventSchema = JSON.parse(JSON.stringify(schema));
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(cleanEventSchema) }}
     />
   );
 }

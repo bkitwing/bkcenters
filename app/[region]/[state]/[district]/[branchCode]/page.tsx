@@ -20,7 +20,7 @@ import SevenDayCourseSection from '@/components/SevenDayCourseSection';
 import SoulSustenance from '@/components/SoulSustenance';
 import CallNowButton from '@/components/CallNowButton';
 import GuidedMeditationSection from '@/components/GuidedMeditationSection';
-import { LocalBusinessSchema, BreadcrumbSchema, FAQPageSchema, CourseSchema, EventSchema, HowToSchema, NewsArticleListSchema, EventListSchema } from '@/components/StructuredData';
+import { LocalBusinessSchema, BreadcrumbSchema, FAQPageSchema, CourseSchema, HowToSchema, NewsArticleListSchema, EventListSchema } from '@/components/StructuredData';
 import { Metadata } from 'next';
 import { Center } from '@/lib/types';
 import NewsSection from '@/components/NewsSection';
@@ -378,7 +378,6 @@ export default async function CenterPage(props: CenterPageProps) {
         <BreadcrumbSchema items={breadcrumbItems} />
         <FAQPageSchema faqs={faqData} />
         <CourseSchema centerName={center.name} centerUrl={absoluteUrl} />
-        <EventSchema center={center} centerUrl={absoluteUrl} />
         <HowToSchema center={center} centerUrl={absoluteUrl} />
         <NewsArticleListSchema posts={newsPosts} centerName={center.name} centerUrl={absoluteUrl} />
         <EventListSchema events={eventPosts} center={center} centerUrl={absoluteUrl} />

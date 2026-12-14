@@ -17,6 +17,7 @@ import ContactForm from '@/components/ContactForm';
 import SoulSustenance from '@/components/SoulSustenance';
 import { getLocalizedFaqs } from '@/lib/centerContent';
 import { loadCampusCenter } from '@/campuses/_components/campus-center';
+import { internationalNumber } from '@/lib/phone';
 import { SP_CANONICAL, SP_CENTER, SP_SEO } from '../content';
 import { spOg } from '../og';
 import { SpMediaHero } from '../SpMediaHero';
@@ -143,7 +144,7 @@ export default async function SonipatRetreatContactPage() {
               '@type': 'Place',
               name: 'Sonipat Retreat Center',
               url: SP_CANONICAL,
-              telephone: phones[0] || undefined,
+              telephone: phones[0] ? internationalNumber(phones[0], center.region) || phones[0] : undefined,
               email: center.email || undefined,
               address: {
                 '@type': 'PostalAddress',

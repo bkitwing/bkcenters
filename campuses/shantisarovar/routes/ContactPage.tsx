@@ -132,7 +132,7 @@ export default async function ShantiSarovarContactPage() {
               '@type': 'Place',
               name: 'Shanti Sarovar Retreat Center',
               url: SS_CANONICAL,
-              telephone: phones[0]?.display || undefined,
+              telephone: phones[0]?.tel.replace(/^tel:/, '') || undefined,
               email: center.email || undefined,
               address: {
                 '@type': 'PostalAddress',

@@ -17,6 +17,7 @@ import ContactForm from '@/components/ContactForm';
 import SoulSustenance from '@/components/SoulSustenance';
 import { getLocalizedFaqs } from '@/lib/centerContent';
 import { loadCampusCenter } from '@/campuses/_components/campus-center';
+import { internationalNumber } from '@/lib/phone';
 import { JB_CANONICAL, JB_CENTER, JB_MAP_EMBED_URL, JB_MAPS_URL, JB_OG_IMAGES, JB_RETREAT_NAME, JB_SEO } from '../content';
 import { JbMediaHero } from '../JbMediaHero';
 import { ContactSectionNav } from '../contact/ContactSectionNav';
@@ -138,7 +139,7 @@ export default async function JagdambaBhawanContactPage() {
               '@type': 'Place',
               name: JB_RETREAT_NAME,
               url: JB_CANONICAL,
-              telephone: phones[0] || undefined,
+              telephone: phones[0] ? internationalNumber(phones[0], center.region) || phones[0] : undefined,
               email: center.email || undefined,
               address: {
                 '@type': 'PostalAddress',
