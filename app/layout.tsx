@@ -15,14 +15,13 @@ import { notoSans } from "@/lib/fonts";
 const GA_ID = "G-CSYYGVHXN0";
 
 async function getHomeMetadata() {
-  const [totalCenters, { stateCount: totalStates, districtCount: totalDistricts }] = await Promise.all([
+  const [totalCenters, { districtCount: totalDistricts }] = await Promise.all([
     fetchCenterCount(),
     fetchStatAndDistrictCounts(),
   ]);
 
   return {
     totalCenters,
-    totalStates,
     totalDistricts,
   };
 }
@@ -30,13 +29,17 @@ async function getHomeMetadata() {
 export async function generateMetadata(): Promise<Metadata> {
   const stats = await getHomeMetadata();
   const title = "Brahma Kumaris - Rajyog Meditation Center Locator";
-  const description = `Find the nearest Brahma Kumaris Rajyog Meditation Center. ${stats.totalCenters} centers across ${stats.totalStates} states and ${stats.totalDistricts} districts in India and Nepal. Free meditation classes available.`;
+  const centers = stats.totalCenters.toLocaleString("en-IN");
+  const districts = stats.totalDistricts.toLocaleString("en-IN");
+  // Nepal's "districts" are mostly towns, hence "districts and localities".
+  // No state count: Strapi's state list mixes Indian states, UTs and Nepal provinces.
+  const description = `Find your nearest of ${centers} Brahma Kumaris Rajyog Meditation Centers in ${districts} districts and localities of India and Nepal. Present in 130+ countries. Free classes.`;
 
   return {
     metadataBase: getMetadataBase(),
     title,
     description,
-    keywords: `Brahma Kumaris, meditation, center locator, ${stats.totalCenters} meditation centers, ${stats.totalStates} states, ${stats.totalDistricts} districts, Nearby Meditation Centers, Brahma Kumaris Rajyog Meditation Centers, Learn Meditation, Om Shanti, Seva Kendra, 7 day courses, meditation retreats, India, Nepal`,
+    keywords: `Brahma Kumaris, meditation, center locator, ${centers} meditation centers, ${districts} districts and localities, Nearby Meditation Centers, Brahma Kumaris Rajyog Meditation Centers, Learn Meditation, Om Shanti, Seva Kendra, 7 day courses, meditation retreats, India, Nepal`,
     robots: {
       index: true,
       follow: true,
@@ -66,7 +69,7 @@ export async function generateMetadata(): Promise<Metadata> {
             subtitle: "India and Nepal",
             stats: [
               { value: stats.totalCenters, label: "centers" },
-              { value: stats.totalDistricts, label: "districts" },
+              { value: stats.totalDistricts, label: "districts & localities" },
             ],
           }),
           width: 1200,

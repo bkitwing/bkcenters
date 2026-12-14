@@ -821,15 +821,21 @@ export async function fetchEventsByEmailPaginated(
   }
 }
 
+/**
+ * States/provinces and districts/localities that have at least one center.
+ * Strapi also keeps empty hierarchy rows (111 states, 858 districts in Dec 2026,
+ * against 42 and 836 with centers), so the plain totals overcount.
+ * `center_portal` is the district-center → center relation.
+ */
 export async function fetchStatAndDistrictCounts(): Promise<{ stateCount: number; districtCount: number }> {
   try {
     const [stateRes, districtRes] = await Promise.all([
       strapiGet<StrapiNameEntry[]>(
-        `state-centers?pagination[pageSize]=1&fields[0]=name`,
+        `state-centers?filters[district_centers][center_portal][id][$notNull]=true&pagination[pageSize]=1&fields[0]=name`,
         { revalidate: 86400, tags: ['state-count'] }
       ),
       strapiGet<StrapiNameEntry[]>(
-        `district-centers?pagination[pageSize]=1&fields[0]=name`,
+        `district-centers?filters[center_portal][id][$notNull]=true&pagination[pageSize]=1&fields[0]=name`,
         { revalidate: 86400, tags: ['district-count'] }
       ),
     ]);

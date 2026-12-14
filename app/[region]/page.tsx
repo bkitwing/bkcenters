@@ -14,6 +14,12 @@ import { BreadcrumbSchema, PlaceSchema, ItemListSchema } from '@/components/Stru
 import RegionPageClient from './RegionPageClient';
 import { countryLabelFromRegion, districtLevelLabel, stateLevelLabel } from '@/lib/countryUtils';
 
+/** "states & UTs" (India's count includes Delhi, Chandigarh, Puducherry…) or "provinces", for running text. */
+function areasInText(region: string): string {
+  const label = stateLevelLabel(region, { plural: true, short: true });
+  return label.charAt(0).toLowerCase() + label.slice(1);
+}
+
 // Fallback revalidation: 1 day. Sync script triggers on-demand revalidation via /api/revalidate.
 export const revalidate = 86400;
 
@@ -53,7 +59,7 @@ export async function generateMetadata(props: RegionPageProps): Promise<Metadata
   const totalCenters = states.reduce((sum, state) => sum + state.centerCount, 0);
 
   const country = countryLabelFromRegion(actualRegion);
-  const areasLabel = stateLevelLabel(actualRegion, { plural: true }).toLowerCase();
+  const areasLabel = areasInText(actualRegion);
   const placesLabel = districtLevelLabel(actualRegion, { plural: true });
   const title = `${actualRegion} - Brahma Kumaris Rajyog Meditation Centers`;
   const description = `Explore Brahma Kumaris Rajyog meditation centers in ${actualRegion}${country && country !== actualRegion ? `, ${country}` : ''}. ${totalCenters} centers across ${states.length} ${areasLabel}.`;
@@ -171,13 +177,13 @@ export default async function RegionPage(props: RegionPageProps) {
       <BreadcrumbSchema items={breadcrumbItems} />
       <PlaceSchema 
         name={region}
-        description={`Explore ${totalCenters} Brahma Kumaris Rajyoga Meditation Centers across ${states.length} ${stateLevelLabel(region, { plural: true }).toLowerCase()} in ${region}.`}
+        description={`Explore ${totalCenters} Brahma Kumaris Rajyoga Meditation Centers across ${states.length} ${areasInText(region)} in ${region}.`}
         centerCount={totalCenters}
         pageUrl={pageUrl}
       />
       <ItemListSchema
         name={`Brahma Kumaris Centers in ${region} — ${stateLevelLabel(region, { plural: true })} List`}
-        description={`${states.length} ${stateLevelLabel(region, { plural: true }).toLowerCase()} with Brahma Kumaris Rajyoga meditation centers in ${region}.`}
+        description={`${states.length} ${areasInText(region)} with Brahma Kumaris Rajyoga meditation centers in ${region}.`}
         url={pageUrl}
         items={itemListItems}
       />

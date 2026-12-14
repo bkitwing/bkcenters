@@ -17,12 +17,15 @@ export async function generateMetadata(): Promise<Metadata> {
   // Get retreat centers to count them
   const retreatCenters = await getRetreatCenters();
   
-  // Count unique states
-  const uniqueStates = new Set(retreatCenters.map(center => center.state));
-  const stateCount = uniqueStates.size;
+  // Count unique states ("across 1 states" read wrong: all retreat centers are in Rajasthan today)
+  const uniqueStates = Array.from(new Set(retreatCenters.map(center => center.state).filter(Boolean)));
+  const stateCount = uniqueStates.length;
+  const centersWord = retreatCenters.length === 1 ? 'retreat center' : 'retreat centers';
+  const where =
+    stateCount === 1 ? `in ${uniqueStates[0]}, India` : stateCount > 1 ? `across ${stateCount} states in India` : 'in India';
   
   const title = 'Retreat Centers - Brahma Kumaris Rajyog Meditation Centers';
-  const description = `Find and explore ${retreatCenters.length} Brahma Kumaris retreat centers across ${stateCount} states in India. View locations, contact information, and more.`;
+  const description = `Find and explore ${retreatCenters.length} Brahma Kumaris ${centersWord} ${where}. View locations, contact information, and more.`;
 
   const canonicalUrl = 'https://www.brahmakumaris.com/centers/retreat';
 
@@ -55,8 +58,8 @@ export async function generateMetadata(): Promise<Metadata> {
             title: 'Retreat Centers',
             type: 'retreat',
             stats: [
-              { value: retreatCenters.length, label: 'retreat centers' },
-              { value: stateCount, label: 'states' },
+              { value: retreatCenters.length, label: centersWord },
+              { value: stateCount, label: stateCount === 1 ? 'state' : 'states' },
             ],
           }),
           width: 1200,
