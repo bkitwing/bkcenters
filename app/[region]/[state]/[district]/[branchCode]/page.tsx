@@ -349,7 +349,7 @@ export default async function CenterPage(props: CenterPageProps) {
       ...localizedFaqs,
       {
         question: "What is the Brahma Kumaris?",
-        answer: "Brahma Kumaris is a worldwide spiritual movement led by women, dedicated to personal transformation and world renewal through Rajyoga Meditation. Founded in India in 1937, Brahma Kumaris has spread to over 110 countries on all continents and has had an extensive impact in many sectors as an international NGO."
+        answer: "Brahma Kumaris is a worldwide spiritual movement led by women, dedicated to personal transformation and world renewal through Rajyoga Meditation. Founded in India in 1937, Brahma Kumaris is present in 130+ countries on all continents and has had an extensive impact in many sectors as an international NGO."
       },
       {
         question: `How to Visit Meditation Center - ${center.name}?`,

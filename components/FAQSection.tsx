@@ -145,7 +145,7 @@ export default function FAQSection({
       question: "What is the Brahma Kumaris?",
       answer: (
         <span>
-          <a href="https://www.brahmakumaris.com/" target="_blank" rel="noopener noreferrer" className="text-spirit-purple-600 hover:text-spirit-purple-800 underline font-medium">Brahma Kumaris</a> is a worldwide spiritual movement led by women, dedicated to personal transformation and world renewal through <a href="https://www.brahmakumaris.com/meditation" target="_blank" rel="noopener noreferrer" className="text-spirit-purple-600 hover:text-spirit-purple-800 underline font-medium">Rajyoga Meditation</a>. Founded in India in 1937, Brahma Kumaris has spread to over 110 countries on all continents and has had an extensive impact in many sectors as an international NGO.
+          <a href="https://www.brahmakumaris.com/" target="_blank" rel="noopener noreferrer" className="text-spirit-purple-600 hover:text-spirit-purple-800 underline font-medium">Brahma Kumaris</a> is a worldwide spiritual movement led by women, dedicated to personal transformation and world renewal through <a href="https://www.brahmakumaris.com/meditation" target="_blank" rel="noopener noreferrer" className="text-spirit-purple-600 hover:text-spirit-purple-800 underline font-medium">Rajyoga Meditation</a>. Founded in India in 1937, Brahma Kumaris is present in 130+ countries on all continents and has had an extensive impact in many sectors as an international NGO.
         </span>
       )
     },
