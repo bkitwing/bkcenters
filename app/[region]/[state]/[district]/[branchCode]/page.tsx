@@ -60,10 +60,15 @@ export async function generateMetadata(props: CenterPageProps): Promise<Metadata
   try {
     const center = await getCenterByCode(params.branchCode, params.state, params.district) as CenterWithServices;
     
+    // No such center (renamed or removed): keep the helpful page for visitors,
+    // but tell search engines to drop the URL. The sync reports these old URLs
+    // to IndexNow, so Bing re-checks them and removes them within days.
+    // (A Strapi error doesn't land here; it goes to the catch below.)
     if (!center) {
       return {
         title: 'Center Not Found',
         description: 'The meditation center you are looking for could not be found.',
+        robots: { index: false, follow: true },
       };
     }
 
