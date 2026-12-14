@@ -10,6 +10,8 @@ import {
   SHK_MAP_EMBED_URL,
   SHK_MAPS_URL,
 } from './content';
+import { CampusVisitDetails } from '../_components/CampusVisitDetails';
+import type { CampusVisitInfo } from '../_components/campus-center';
 import { SHK_CONTACT_HREF, SHK_COURSE_HREF, SHK_GALLERIES_HREF } from './nav';
 import { HomeAmbientVideo } from './HomeAmbientVideo';
 import { HomeCoursesCarousel } from './HomeCoursesCarousel';
@@ -97,6 +99,7 @@ export default function ShantiShikharClient({
   aboutImage = null,
   services = [],
   gallery = [],
+  visitInfo,
 }: {
   newsTeaser?: React.ReactNode;
   /** Web carousel from Strapi "Hero Section". */
@@ -107,6 +110,8 @@ export default function ShantiShikharClient({
   services?: ShkService[];
   /** Campus pictures from Strapi "Photo Gallery Section". */
   gallery?: ShkGalleryThumb[];
+  /** Street address, phones and email for the Visit section. */
+  visitInfo?: CampusVisitInfo;
 }) {
   const reduce = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
@@ -375,7 +380,11 @@ export default function ShantiShikharClient({
                 <p className="shk-lede !max-w-md mt-3">
                   {c.city.subtitle}. {c.city.welcome}
                 </p>
-                <p className="shk-lede !max-w-md">{c.visit.address}</p>
+                {visitInfo ? (
+                  <CampusVisitDetails info={visitInfo} accent="var(--shk-gold)" className="mt-4" />
+                ) : (
+                  <p className="shk-lede !max-w-md">{c.visit.address}</p>
+                )}
                 <div className="shk-home-visit__actions">
                   <Link href={SHK_CONTACT_HREF} className="shk-btn shk-btn--primary !min-h-10 !text-sm">
                     {c.visit.cta}

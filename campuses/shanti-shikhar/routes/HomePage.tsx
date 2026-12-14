@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { BreadcrumbSchema, LocalBusinessSchema } from '@/components/StructuredData';
 import { HomeNewsTeaser } from '../HomeMediaTeasers';
 import ShantiShikharClient from '../ShantiShikharClient';
+import { campusVisitInfo, loadCampusCenter } from '@/campuses/_components/campus-center';
 import { getShkAboutImage, getShkGallery, getShkHeroSlides, getShkServices } from '../logo-data';
 import { getShkNews } from '../news-data';
 import {
@@ -44,18 +45,19 @@ export function generateMetadata(): Metadata {
 }
 
 export default async function ShantiShikharHomePage() {
-  const [news, heroSlides, aboutImage, services, gallery] = await Promise.all([
+  const [news, heroSlides, aboutImage, services, gallery, center] = await Promise.all([
     getShkNews(),
     getShkHeroSlides(),
     getShkAboutImage(),
     getShkServices(),
     getShkGallery(),
+    loadCampusCenter(SHK_CENTER, { keepName: true, keepCoords: true }),
   ]);
 
   return (
     <>
       <LocalBusinessSchema
-        center={SHK_CENTER}
+        center={center}
         pageUrl={SHK_CANONICAL}
         description={SHK_CONTENT.about.paragraphs[0]}
         image={ogImage}
@@ -73,6 +75,7 @@ export default async function ShantiShikharHomePage() {
         aboutImage={aboutImage}
         services={services}
         gallery={gallery}
+        visitInfo={campusVisitInfo(center)}
         newsTeaser={<HomeNewsTeaser news={news.latest} />}
       />
     </>

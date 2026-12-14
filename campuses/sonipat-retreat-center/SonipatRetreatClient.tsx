@@ -15,6 +15,8 @@ import {
   TreePine,
 } from 'lucide-react';
 import { SP_CENTER, SP_CONTENT, type MediaSlot } from './content';
+import { CampusVisitDetails } from '../_components/CampusVisitDetails';
+import type { CampusVisitInfo } from '../_components/campus-center';
 import { SP_ABOUT_HREF, SP_CONTACT_HREF } from './nav';
 import type { SpHomePageData } from './sp-home-data';
 import { HomeHeroSlideshow } from './HomeHeroSlideshow';
@@ -90,10 +92,13 @@ export default function SonipatRetreatClient({
   eventsTeaser,
   newsTeaser,
   home,
+  visitInfo,
 }: {
   eventsTeaser?: React.ReactNode;
   newsTeaser?: React.ReactNode;
   home?: SpHomePageData | null;
+  /** Street address, phones and email for the Visit section. */
+  visitInfo?: CampusVisitInfo;
 }) {
   const reduce = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
@@ -362,6 +367,9 @@ export default function SonipatRetreatClient({
                 <h2 className="sp-heading !mb-0">{c.visit.title}</h2>
                 <span className="sp-rule" />
                 <p className="sp-lede !max-w-md mt-3">{c.visit.support}</p>
+                {visitInfo ? (
+                  <CampusVisitDetails info={visitInfo} accent="var(--sp-gold)" className="mt-4" />
+                ) : null}
                 <div className="sp-home-visit__actions">
                   <Link href={SP_CONTACT_HREF} className="sp-btn sp-btn--primary !min-h-10 !text-sm">
                     {c.visit.cta}

@@ -15,9 +15,8 @@ import {
 import { BreadcrumbSchema, FAQPageSchema } from '@/components/StructuredData';
 import ContactForm from '@/components/ContactForm';
 import SoulSustenance from '@/components/SoulSustenance';
-import { getCenterByCode } from '@/lib/serverCenterData';
 import { getLocalizedFaqs } from '@/lib/centerContent';
-import type { Center } from '@/lib/types';
+import { loadCampusCenter } from '@/campuses/_components/campus-center';
 import { SP_CANONICAL, SP_CENTER, SP_SEO } from '../content';
 import { spOg } from '../og';
 import { SpMediaHero } from '../SpMediaHero';
@@ -33,26 +32,6 @@ export const revalidate = 86400;
 const pageUrl = `${SP_CANONICAL}/contact`;
 const { title, description, keywords, ogAlt } = SP_SEO.contact;
 const ogImage = spOg('contact');
-
-function mergeCenter(live: Center | null): Center {
-  if (!live) return SP_CENTER;
-  return {
-    ...SP_CENTER,
-    ...live,
-    address: {
-      line1: live.address?.line1 || SP_CENTER.address.line1,
-      line2: live.address?.line2 || SP_CENTER.address.line2,
-      line3: live.address?.line3 || SP_CENTER.address.line3,
-      city: live.address?.city || SP_CENTER.address.city,
-      pincode: live.address?.pincode || SP_CENTER.address.pincode,
-    },
-    email: live.email || SP_CENTER.email,
-    contact: live.contact || SP_CENTER.contact,
-    mobile: live.mobile || SP_CENTER.mobile,
-    coords:
-      live.coords?.[0] && live.coords?.[1] ? live.coords : SP_CENTER.coords,
-  };
-}
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -89,8 +68,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SonipatRetreatContactPage() {
-  const live = await getCenterByCode(SP_CENTER.branch_code);
-  const center = mergeCenter(live ?? null);
+  const center = await loadCampusCenter(SP_CENTER);
 
   const addressLines = [
     center.address.line1,

@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { LocalBusinessSchema, BreadcrumbSchema } from '@/components/StructuredData';
 import { JB_CANONICAL, JB_CENTER, JB_OG_IMAGES, JB_RETREAT_NAME, JB_SEO } from '../content';
 import JagdambaBhawanClient from '../JagdambaBhawanClient';
+import { campusVisitInfo, loadCampusCenter } from '@/campuses/_components/campus-center';
 import { HomeEventsTeaser, HomeNewsTeaser } from '../HomeMediaTeasers';
 import { getJbEvents, getJbNews } from '../jb-media-data';
 import { getJbHome } from '../jb-home-data';
@@ -60,11 +61,12 @@ export default async function JagdambaBhawanPage() {
   const intro =
     'Jagdamba Bhawan Retreat Center is a 3.5-acre Brahma Kumaris campus in Pisoli, Pune — opened 28 January 2018 in honour of Mateshwari Jagdamba Saraswati (Mamma) — offering Rajyoga meditation, courses and workshops.';
 
-  const [newsData, eventsData, home, testimonials] = await Promise.all([
+  const [newsData, eventsData, home, testimonials, center] = await Promise.all([
     getJbNews(),
     getJbEvents(),
     getJbHome(),
     getJbTestimonials(),
+    loadCampusCenter(JB_CENTER, { keepCoords: true }),
   ]);
   const teaserEvents = [
     ...eventsData.ongoing,
@@ -76,7 +78,7 @@ export default async function JagdambaBhawanPage() {
   return (
     <>
       <LocalBusinessSchema
-        center={JB_CENTER}
+        center={center}
         pageUrl={JB_CANONICAL}
         description={intro}
         image={ogImage}
@@ -152,6 +154,7 @@ export default async function JagdambaBhawanPage() {
       <JagdambaBhawanClient
         home={home}
         testimonials={testimonials.videos.length ? testimonials : null}
+        visitInfo={campusVisitInfo(center)}
         eventsTeaser={<HomeEventsTeaser events={teaserEvents} />}
         newsTeaser={<HomeNewsTeaser news={teaserNews} />}
       />

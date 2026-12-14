@@ -15,9 +15,8 @@ import {
 import { BreadcrumbSchema, FAQPageSchema } from '@/components/StructuredData';
 import ContactForm from '@/components/ContactForm';
 import SoulSustenance from '@/components/SoulSustenance';
-import { getCenterByCode } from '@/lib/serverCenterData';
 import { getLocalizedFaqs } from '@/lib/centerContent';
-import type { Center } from '@/lib/types';
+import { loadCampusCenter } from '@/campuses/_components/campus-center';
 import { ContactAuraAnimation } from '../contact/ContactAuraAnimation';
 import { ContactSectionNav } from '../contact/ContactSectionNav';
 import { ShkCourseStory } from '../contact/ShkCourseStory';
@@ -41,26 +40,6 @@ export const revalidate = 86400;
 const pageUrl = `${SHK_CANONICAL}/contact`;
 const { title, description, keywords, ogAlt } = SHK_SEO.contact;
 const ogImage = SHK_OG_IMAGES.contact;
-
-function mergeCenter(live: Center | null): Center {
-  if (!live) return SHK_CENTER;
-  return {
-    ...SHK_CENTER,
-    ...live,
-    name: SHK_CENTER.name,
-    address: {
-      line1: live.address?.line1 || SHK_CENTER.address.line1,
-      line2: live.address?.line2 || SHK_CENTER.address.line2,
-      line3: live.address?.line3 || SHK_CENTER.address.line3,
-      city: live.address?.city || SHK_CENTER.address.city,
-      pincode: live.address?.pincode || SHK_CENTER.address.pincode,
-    },
-    email: live.email || SHK_CENTER.email,
-    contact: live.contact || SHK_CENTER.contact,
-    mobile: live.mobile || SHK_CENTER.mobile,
-    coords: SHK_CENTER.coords,
-  };
-}
 
 export function generateMetadata(): Metadata {
   return {
@@ -88,13 +67,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default async function ShantiShikharContactPage() {
-  let live: Center | null = null;
-  try {
-    live = (await getCenterByCode(SHK_CENTER.branch_code)) ?? null;
-  } catch {
-    live = null;
-  }
-  const center = mergeCenter(live);
+  const center = await loadCampusCenter(SHK_CENTER, { keepName: true, keepCoords: true });
   const phones = [...SHK_CONTENT.visit.phones];
   const localizedFaqs = getLocalizedFaqs(center, { omitTimings: true });
   const faqSchema = [

@@ -15,6 +15,8 @@ import {
   TreePine,
 } from 'lucide-react';
 import { JB_CONTENT, JB_MAP_EMBED_URL, JB_MAPS_URL, type MediaSlot } from './content';
+import { CampusVisitDetails } from '../_components/CampusVisitDetails';
+import type { CampusVisitInfo } from '../_components/campus-center';
 import { JB_ABOUT_HREF, JB_CONTACT_HREF } from './nav';
 import type { JbHomePageData } from './jb-home-data';
 import type { JbTestimonialsData } from './jb-testimonials-data';
@@ -90,11 +92,14 @@ export default function JagdambaBhawanClient({
   newsTeaser,
   home,
   testimonials,
+  visitInfo,
 }: {
   eventsTeaser?: React.ReactNode;
   newsTeaser?: React.ReactNode;
   home?: JbHomePageData | null;
   testimonials?: JbTestimonialsData | null;
+  /** Street address, phones and email for the Visit section. */
+  visitInfo?: CampusVisitInfo;
 }) {
   const reduce = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
@@ -362,6 +367,9 @@ export default function JagdambaBhawanClient({
                 <h2 className="jb-heading !mb-0">{c.visit.title}</h2>
                 <span className="jb-rule" />
                 <p className="jb-lede !max-w-md mt-3">{c.visit.support}</p>
+                {visitInfo ? (
+                  <CampusVisitDetails info={visitInfo} accent="var(--jb-gold)" className="mt-4" />
+                ) : null}
                 <div className="jb-home-visit__actions">
                   <Link href={JB_CONTACT_HREF} className="jb-btn jb-btn--primary !min-h-10 !text-sm">
                     {c.visit.cta}

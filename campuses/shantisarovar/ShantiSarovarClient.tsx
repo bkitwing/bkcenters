@@ -15,6 +15,8 @@ import {
   TreePine,
 } from 'lucide-react';
 import { SS_CENTER, SS_CONTENT, type MediaSlot } from './content';
+import { CampusVisitDetails } from '../_components/CampusVisitDetails';
+import type { CampusVisitInfo } from '../_components/campus-center';
 import { SS_CONTACT_HREF } from './nav';
 import type { SsHomePageData } from './ss-home-data';
 import { HomeHeroSlideshow } from './HomeHeroSlideshow';
@@ -86,10 +88,13 @@ export default function ShantiSarovarClient({
   eventsTeaser,
   newsTeaser,
   home,
+  visitInfo,
 }: {
   eventsTeaser?: React.ReactNode;
   newsTeaser?: React.ReactNode;
   home?: SsHomePageData | null;
+  /** Street address, phones and email for the Visit section. */
+  visitInfo?: CampusVisitInfo;
 }) {
   const reduce = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
@@ -354,6 +359,9 @@ export default function ShantiSarovarClient({
                 <h2 className="ss-heading !mb-0">{c.visit.title}</h2>
                 <span className="ss-rule" />
                 <p className="ss-lede !max-w-md mt-3">{c.visit.support}</p>
+                {visitInfo ? (
+                  <CampusVisitDetails info={visitInfo} accent="var(--ss-gold)" className="mt-4" />
+                ) : null}
                 <div className="ss-home-visit__actions">
                   <Link href={SS_CONTACT_HREF} className="ss-btn ss-btn--primary !min-h-10 !text-sm">
                     {c.visit.cta}

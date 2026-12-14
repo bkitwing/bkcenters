@@ -4,6 +4,7 @@ import { LocalBusinessSchema, BreadcrumbSchema } from '@/components/StructuredDa
 import { SP_CANONICAL, SP_CENTER, SP_SEO } from '../content';
 import { spOg } from '../og';
 import SonipatRetreatClient from '../SonipatRetreatClient';
+import { campusVisitInfo, loadCampusCenter } from '@/campuses/_components/campus-center';
 import { HomeNewsTeaser } from '../HomeMediaTeasers';
 import { getSpNews } from '../sp-media-data';
 import { getSpHome } from '../sp-home-data';
@@ -60,13 +61,17 @@ export default async function SonipatRetreatPage() {
   const intro =
     'Sonipat Retreat Center is a Brahma Kumaris campus in Sonipat, Haryana, for Rajyoga meditation, courses, retreats and inner growth.';
 
-  const [newsData, home] = await Promise.all([getSpNews(), getSpHome()]);
+  const [newsData, home, center] = await Promise.all([
+    getSpNews(),
+    getSpHome(),
+    loadCampusCenter(SP_CENTER),
+  ]);
   const teaserNews = newsData.latest.slice(0, 3);
 
   return (
     <>
       <LocalBusinessSchema
-        center={SP_CENTER}
+        center={center}
         pageUrl={SP_CANONICAL}
         description={intro}
         image={ogImage}
@@ -141,6 +146,7 @@ export default async function SonipatRetreatPage() {
 
       <SonipatRetreatClient
         home={home}
+        visitInfo={campusVisitInfo(center)}
         newsTeaser={<HomeNewsTeaser news={teaserNews} />}
       />
     </>

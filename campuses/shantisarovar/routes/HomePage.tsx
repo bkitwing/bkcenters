@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { LocalBusinessSchema, BreadcrumbSchema } from '@/components/StructuredData';
 import { SS_CANONICAL, SS_CENTER, SS_OG_IMAGES, SS_SEO } from '../content';
 import ShantiSarovarClient from '../ShantiSarovarClient';
+import { campusVisitInfo, loadCampusCenter } from '@/campuses/_components/campus-center';
 import { HomeEventsTeaser, HomeNewsTeaser } from '../HomeMediaTeasers';
 import { getSsEvents, getSsNews } from '../ss-media-data';
 import { getSsHome } from '../ss-home-data';
@@ -59,10 +60,11 @@ export default async function ShantiSarovarPage() {
   const intro =
     'Shanti Sarovar Retreat Center (Academy for a Better World) is a 34-acre Brahma Kumaris campus in Gachibowli, Hyderabad — the largest in South India — offering Rajyoga meditation, values courses, retreats and workshops.';
 
-  const [newsData, eventsData, home] = await Promise.all([
+  const [newsData, eventsData, home, center] = await Promise.all([
     getSsNews(),
     getSsEvents(),
     getSsHome(),
+    loadCampusCenter(SS_CENTER),
   ]);
   const teaserEvents = [
     ...eventsData.ongoing,
@@ -74,7 +76,7 @@ export default async function ShantiSarovarPage() {
   return (
     <>
       <LocalBusinessSchema
-        center={SS_CENTER}
+        center={center}
         pageUrl={SS_CANONICAL}
         description={intro}
         image={ogImage}
@@ -149,6 +151,7 @@ export default async function ShantiSarovarPage() {
 
       <ShantiSarovarClient
         home={home}
+        visitInfo={campusVisitInfo(center)}
         eventsTeaser={<HomeEventsTeaser events={teaserEvents} />}
         newsTeaser={<HomeNewsTeaser news={teaserNews} />}
       />

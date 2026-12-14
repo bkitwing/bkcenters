@@ -15,9 +15,8 @@ import {
 import { BreadcrumbSchema, FAQPageSchema } from '@/components/StructuredData';
 import ContactForm from '@/components/ContactForm';
 import SoulSustenance from '@/components/SoulSustenance';
-import { getCenterByCode } from '@/lib/serverCenterData';
 import { getLocalizedFaqs } from '@/lib/centerContent';
-import type { Center } from '@/lib/types';
+import { campusPhones, loadCampusCenter } from '@/campuses/_components/campus-center';
 import { SS_CANONICAL, SS_CENTER, SS_OG_IMAGES, SS_SEO } from '../content';
 import { SsMediaHero } from '../SsMediaHero';
 import { ContactSectionNav } from '../contact/ContactSectionNav';
@@ -32,26 +31,6 @@ export const revalidate = 86400;
 const pageUrl = `${SS_CANONICAL}/contact`;
 const { title, description, keywords, ogAlt } = SS_SEO.contact;
 const ogImage = SS_OG_IMAGES.contact;
-
-function mergeCenter(live: Center | null): Center {
-  if (!live) return SS_CENTER;
-  return {
-    ...SS_CENTER,
-    ...live,
-    address: {
-      line1: live.address?.line1 || SS_CENTER.address.line1,
-      line2: live.address?.line2 || SS_CENTER.address.line2,
-      line3: live.address?.line3 || SS_CENTER.address.line3,
-      city: live.address?.city || SS_CENTER.address.city,
-      pincode: live.address?.pincode || SS_CENTER.address.pincode,
-    },
-    email: live.email || SS_CENTER.email,
-    contact: live.contact || SS_CENTER.contact,
-    mobile: live.mobile || SS_CENTER.mobile,
-    coords:
-      live.coords?.[0] && live.coords?.[1] ? live.coords : SS_CENTER.coords,
-  };
-}
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -88,8 +67,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ShantiSarovarContactPage() {
-  const live = await getCenterByCode(SS_CENTER.branch_code);
-  const center = mergeCenter(live ?? null);
+  const center = await loadCampusCenter(SS_CENTER);
 
   const addressLines = [
     center.address.line1,
@@ -98,13 +76,7 @@ export default async function ShantiSarovarContactPage() {
     [center.address.city, center.address.pincode].filter(Boolean).join(' — '),
   ].filter(Boolean);
 
-  const phones = [
-    ...String(center.contact || '')
-      .split(',')
-      .map((p) => p.trim())
-      .filter(Boolean),
-    ...(center.mobile ? [center.mobile] : []),
-  ].filter((p, i, arr) => arr.indexOf(p) === i);
+  const phones = campusPhones(center);
 
   const mapsUrl = `https://www.google.com/maps?q=${center.coords[0]},${center.coords[1]}`;
 
@@ -113,7 +85,7 @@ export default async function ShantiSarovarContactPage() {
     ...localizedFaqs,
     {
       question: `How do I visit ${center.name}?`,
-      answer: `Visit us at ${addressLines.join(', ')}. ${phones[0] ? `Call ${phones[0]}.` : ''} You can also use the enquiry form on this page.`,
+      answer: `Visit us at ${addressLines.join(', ')}. ${phones[0] ? `Call ${phones[0].display}.` : ''} You can also use the enquiry form on this page.`,
     },
     {
       question: 'Can anyone visit a Brahma Kumaris center and try Rajyoga meditation?',
@@ -160,7 +132,7 @@ export default async function ShantiSarovarContactPage() {
               '@type': 'Place',
               name: 'Shanti Sarovar Retreat Center',
               url: SS_CANONICAL,
-              telephone: phones[0] || undefined,
+              telephone: phones[0]?.display || undefined,
               email: center.email || undefined,
               address: {
                 '@type': 'PostalAddress',
@@ -229,14 +201,14 @@ export default async function ShantiSarovarContactPage() {
                 </div>
 
                 <div className="ss-panel space-y-2">
-                  {phones.slice(0, 4).map((phone) => (
+                  {phones.map((phone) => (
                     <a
-                      key={phone}
-                      href={`tel:${phone.replace(/\s/g, '')}`}
+                      key={phone.tel}
+                      href={phone.tel}
                       className="flex items-center gap-2 text-sm hover:text-[var(--ss-gold)]"
                     >
                       <Phone className="w-4 h-4 text-[var(--ss-gold)]" />
-                      {phone}
+                      {phone.display}
                     </a>
                   ))}
                   {center.email ? (

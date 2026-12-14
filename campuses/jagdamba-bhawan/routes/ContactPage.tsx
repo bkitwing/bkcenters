@@ -15,9 +15,8 @@ import {
 import { BreadcrumbSchema, FAQPageSchema } from '@/components/StructuredData';
 import ContactForm from '@/components/ContactForm';
 import SoulSustenance from '@/components/SoulSustenance';
-import { getCenterByCode } from '@/lib/serverCenterData';
 import { getLocalizedFaqs } from '@/lib/centerContent';
-import type { Center } from '@/lib/types';
+import { loadCampusCenter } from '@/campuses/_components/campus-center';
 import { JB_CANONICAL, JB_CENTER, JB_MAP_EMBED_URL, JB_MAPS_URL, JB_OG_IMAGES, JB_RETREAT_NAME, JB_SEO } from '../content';
 import { JbMediaHero } from '../JbMediaHero';
 import { ContactSectionNav } from '../contact/ContactSectionNav';
@@ -32,25 +31,6 @@ export const revalidate = 86400;
 const pageUrl = `${JB_CANONICAL}/contact`;
 const { title, description, keywords, ogAlt } = JB_SEO.contact;
 const ogImage = JB_OG_IMAGES.contact;
-
-function mergeCenter(live: Center | null): Center {
-  if (!live) return JB_CENTER;
-  return {
-    ...JB_CENTER,
-    ...live,
-    address: {
-      line1: live.address?.line1 || JB_CENTER.address.line1,
-      line2: live.address?.line2 || JB_CENTER.address.line2,
-      line3: live.address?.line3 || JB_CENTER.address.line3,
-      city: live.address?.city || JB_CENTER.address.city,
-      pincode: live.address?.pincode || JB_CENTER.address.pincode,
-    },
-    email: live.email || JB_CENTER.email,
-    contact: live.contact || JB_CENTER.contact,
-    mobile: live.mobile || JB_CENTER.mobile,
-    coords: JB_CENTER.coords,
-  };
-}
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -87,8 +67,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function JagdambaBhawanContactPage() {
-  const live = await getCenterByCode(JB_CENTER.branch_code);
-  const center = mergeCenter(live ?? null);
+  const center = await loadCampusCenter(JB_CENTER, { keepCoords: true });
 
   const addressLines = [
     center.address.line1,
