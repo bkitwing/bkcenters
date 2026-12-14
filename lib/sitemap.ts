@@ -59,83 +59,88 @@ function entry(
   path: string,
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'],
   priority: number,
-  lastModified: Date
+  lastModified?: Date
 ): MetadataRoute.Sitemap[number] {
   return {
     url: path ? `${BASE}${path}` : BASE,
-    lastModified,
+    // Left out when there is no real date: a made-up "now" on every URL
+    // teaches Google to ignore lastmod for the whole sitemap.
+    ...(lastModified ? { lastModified } : {}),
     changeFrequency,
     priority,
   };
 }
 
+function parseDate(value?: string): Date | undefined {
+  if (!value) return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+/** Keeps the newest date seen for each key (a region, state or district page). */
+function bumpNewest(map: Map<string, Date>, key: string, date?: Date) {
+  if (!date) return;
+  const seen = map.get(key);
+  if (!seen || date > seen) map.set(key, date);
+}
+
 /**
  * Build the full sitemap from Strapi. Cached by the caller (24h).
+ *
+ * lastmod is each center's own Strapi updatedAt (it changes only when a sync
+ * saves new data for that center); a region/state/district list page takes the
+ * newest date among its centers, and the home page the newest overall. Campus
+ * micro-sites and the retreat list have no such date, so they get none.
  */
 export async function buildSitemapEntries(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
+  const centers = await fetchSitemapCenters();
+
+  const regionPaths = new Map<string, string>(); // path → region
+  const statePaths = new Map<string, string>();
+  const districtPaths = new Map<string, string>();
+  const newest = new Map<string, Date>(); // path → newest center update under it
+  const centerUrls: MetadataRoute.Sitemap = [];
+  let newestOverall: Date | undefined;
+
+  for (const center of centers) {
+    const { region, state, district, slug, name } = center;
+    const updated = parseDate(center.updatedAt);
+    if (updated && (!newestOverall || updated > newestOverall)) newestOverall = updated;
+    if (!region) continue;
+
+    const regionPath = `/${slugify(region)}`;
+    regionPaths.set(regionPath, region);
+    bumpNewest(newest, regionPath, updated);
+    if (!state) continue;
+
+    const statePath = `${regionPath}/${slugify(state)}`;
+    statePaths.set(statePath, state);
+    bumpNewest(newest, statePath, updated);
+    if (!district) continue;
+
+    const districtPath = `${statePath}/${slugify(district)}`;
+    districtPaths.set(districtPath, district);
+    bumpNewest(newest, districtPath, updated);
+
+    const centerSlug = slug || name.toLowerCase().replace(/\s+/g, '-');
+    if (!centerSlug) continue;
+    centerUrls.push(entry(`${districtPath}/${encodeURIComponent(centerSlug)}`, 'monthly', 0.5, updated));
+  }
+
   const urls: MetadataRoute.Sitemap = [
-    entry('', 'daily', 1, lastModified),
-    entry('/retreat', 'weekly', 0.9, lastModified),
+    entry('', 'daily', 1, newestOverall),
+    entry('/retreat', 'weekly', 0.9),
   ];
 
   for (const campus of CAMPUS_SITES) {
     for (const page of campus.pages) {
-      urls.push(entry(`/${campus.slug}${page.path}`, page.changefreq, page.priority, lastModified));
+      urls.push(entry(`/${campus.slug}${page.path}`, page.changefreq, page.priority));
     }
   }
 
-  const centers = await fetchSitemapCenters();
-  const regions: Record<string, true> = {};
-  const states: Record<string, string> = {};
-  const districts: Record<string, string> = {};
+  regionPaths.forEach((_, path) => urls.push(entry(path, 'weekly', 0.8, newest.get(path))));
+  statePaths.forEach((_, path) => urls.push(entry(path, 'weekly', 0.7, newest.get(path))));
+  districtPaths.forEach((_, path) => urls.push(entry(path, 'weekly', 0.6, newest.get(path))));
 
-  for (const center of centers) {
-    const { region, state, district } = center;
-    if (region) regions[region] = true;
-    if (state) {
-      states[state] = region || '';
-      if (district) districts[`${state}:${district}`] = state;
-    }
-  }
-
-  Object.keys(regions).forEach((region) => {
-    urls.push(entry(`/${slugify(region)}`, 'weekly', 0.8, lastModified));
-  });
-
-  Object.keys(states).forEach((state) => {
-    const region = states[state] || '';
-    urls.push(entry(`/${slugify(region)}/${slugify(state)}`, 'weekly', 0.7, lastModified));
-  });
-
-  Object.keys(districts).forEach((districtKey) => {
-    const stateName = districts[districtKey];
-    const [, districtName] = districtKey.split(':');
-    const region = states[stateName] || '';
-    urls.push(
-      entry(
-        `/${slugify(region)}/${slugify(stateName)}/${slugify(districtName)}`,
-        'weekly',
-        0.6,
-        lastModified
-      )
-    );
-  });
-
-  for (const center of centers) {
-    const { region, state, district, slug, name } = center;
-    if (!region || !state || !district) continue;
-    const centerSlug = slug || name.toLowerCase().replace(/\s+/g, '-');
-    if (!centerSlug) continue;
-    urls.push(
-      entry(
-        `/${slugify(region)}/${slugify(state)}/${slugify(district)}/${encodeURIComponent(centerSlug)}`,
-        'monthly',
-        0.5,
-        lastModified
-      )
-    );
-  }
-
-  return urls;
+  return urls.concat(centerUrls);
 }

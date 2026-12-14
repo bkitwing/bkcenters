@@ -77,6 +77,8 @@ interface StrapiCenterAttributes {
   longitude: number | null;
   is_retreat: boolean;
   timings?: string | null;
+  /** Strapi's own timestamp: changes only when the record is saved with new data. */
+  updatedAt?: string;
   district_center?: {
     data: {
       id: number;
@@ -163,18 +165,18 @@ const POPULATE = 'populate=district_center.state_center.region_center';
 // Lightweight populate: only hierarchy names + coords (for homepage aggregation)
 const POPULATE_LIGHT = 'fields[0]=branch_code&fields[1]=latitude&fields[2]=longitude&populate[district_center][fields][0]=name&populate[district_center][populate][state_center][fields][0]=name&populate[district_center][populate][state_center][populate][region_center][fields][0]=name';
 
-/** Slug + hierarchy only — used by the dynamic sitemap (~6k rows, tiny payload). */
+/** Slug + last update + hierarchy only — used by the dynamic sitemap (~6k rows, tiny payload). */
 const POPULATE_SITEMAP =
-  'fields[0]=name&fields[1]=slug&populate[district_center][fields][0]=name&populate[district_center][populate][state_center][fields][0]=name&populate[district_center][populate][state_center][populate][region_center][fields][0]=name';
+  'fields[0]=name&fields[1]=slug&fields[2]=updatedAt&populate[district_center][fields][0]=name&populate[district_center][populate][state_center][fields][0]=name&populate[district_center][populate][state_center][populate][region_center][fields][0]=name';
 
 /**
  * Helper to paginate through a Strapi query and collect all results.
  */
-async function fetchAllPages(
+async function fetchAllEntries(
   basePath: string,
   pageSize: number,
   tags: string[]
-): Promise<Center[]> {
+): Promise<StrapiCenterEntry[]> {
   let all: StrapiCenterEntry[] = [];
   let page = 1;
 
@@ -190,7 +192,15 @@ async function fetchAllPages(
     page++;
   }
 
-  return all.map(transformStrapiCenter);
+  return all;
+}
+
+async function fetchAllPages(
+  basePath: string,
+  pageSize: number,
+  tags: string[]
+): Promise<Center[]> {
+  return (await fetchAllEntries(basePath, pageSize, tags)).map(transformStrapiCenter);
 }
 
 // =====================================================
@@ -222,6 +232,8 @@ export type SitemapCenter = {
   region: string;
   state: string;
   district: string;
+  /** When the center's record last changed in Strapi (ISO), if known. */
+  updatedAt?: string;
 };
 
 /**
@@ -230,14 +242,18 @@ export type SitemapCenter = {
  */
 export async function fetchSitemapCenters(): Promise<SitemapCenter[]> {
   logger.debug(`strapiClient: Loading sitemap center slugs from ${STRAPI_URL}`);
-  const centers = await fetchAllPages(`centers?${POPULATE_SITEMAP}`, 1000, ['sitemap']);
-  return centers.map((c) => ({
-    slug: c.slug,
-    name: c.name,
-    region: c.region,
-    state: c.state,
-    district: c.district,
-  }));
+  const entries = await fetchAllEntries(`centers?${POPULATE_SITEMAP}`, 1000, ['sitemap']);
+  return entries.map((entry) => {
+    const c = transformStrapiCenter(entry);
+    return {
+      slug: c.slug,
+      name: c.name,
+      region: c.region,
+      state: c.state,
+      district: c.district,
+      updatedAt: entry.attributes.updatedAt || undefined,
+    };
+  });
 }
 
 /**
